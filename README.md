@@ -3,79 +3,170 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Penyimpanan File Dokumen — Lihat & Cari per Tahun</title>
+  <title>Dashboard • Upload Dokumen • Pencarian per Tahun</title>
   <style>
     :root {
-      --bg-1: #0b2429;
-      --bg-2: #123842;
-      --panel: rgba(14, 41, 49, 0.88);
-      --panel-soft: rgba(20, 56, 66, 0.82);
+      --bg: #0c242b;
+      --bg-2: #133944;
+      --card: rgba(15, 42, 51, 0.9);
+      --card-soft: rgba(21, 58, 70, 0.85);
       --border: rgba(125, 211, 252, 0.24);
       --text: #f0f9ff;
       --muted: #9ec5d8;
       --accent: #0ea5e9;
-      --accent-hover: #38bdf8;
+      --accent-2: #10b981;
       --danger: #e11d48;
-      --success: #10b981;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
 
     body {
       font-family: "Segoe UI", Roboto, Arial, sans-serif;
-      background: linear-gradient(135deg, var(--bg-1), var(--bg-2));
+      background: linear-gradient(135deg, var(--bg), var(--bg-2));
       color: var(--text);
       min-height: 100vh;
-      padding: 20px;
+      padding: 18px;
     }
 
-    .container {
-      max-width: 1200px;
+    .app {
+      max-width: 1220px;
       margin: 0 auto;
     }
 
-    .header {
+    .topbar {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 18px;
-      padding: 16px 20px;
-      border-radius: 12px;
-      background: var(--panel);
+      background: var(--card);
       border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 18px;
+      margin-bottom: 14px;
     }
 
-    .header h1 { font-size: 19px; font-weight: 700; }
-    .header p { font-size: 12.5px; color: var(--muted); margin-top: 3px; }
+    .topbar h1 { font-size: 18px; font-weight: 700; }
+    .topbar p { font-size: 12px; color: var(--muted); margin-top: 2px; }
+
+    /* Navigasi Terpisah: Dashboard | Upload Dokumen | Pencarian Dokumen */
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .nav-tab {
+      padding: 10px 18px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s ease;
+    }
+
+    .nav-tab.active {
+      background: var(--accent);
+      border-color: #bae6fd;
+      color: #fff;
+      font-weight: 700;
+    }
 
     .card {
-      background: var(--panel);
+      background: var(--card);
       border: 1px solid var(--border);
       border-radius: 12px;
       padding: 18px;
-      margin-bottom: 18px;
+      margin-bottom: 16px;
     }
 
     .card-title {
-      font-size: 15px;
+      font-size: 15.5px;
       font-weight: 700;
-      margin-bottom: 12px;
-      padding-bottom: 8px;
+      margin-bottom: 4px;
+    }
+
+    .card-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 14px;
+      padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .kpi-box {
+      background: var(--card-soft);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+
+    .kpi-label { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .kpi-val { font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .kpi-note { font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+
+    /* Kartu Kop Dokumen Referensi sesuai Foto */
+    .doc-ref-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 14px;
+    }
+
+    .ref-box {
+      background: #ffffff;
+      color: #111827;
+      border-radius: 10px;
+      padding: 16px;
+      border: 1px solid #cbd5e1;
+      font-size: 12.5px;
+      line-height: 1.45;
+    }
+
+    .ref-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+      border-bottom: 1px solid #e2e8f0;
+      padding-bottom: 10px;
+      margin-bottom: 10px;
+    }
+
+    .ref-brand-ctw {
+      font-weight: 800;
+      color: #1e3a8a;
+      font-size: 12px;
+      letter-spacing: 0.4px;
+    }
+
+    .ref-brand-cw {
+      text-align: right;
+      font-size: 10.5px;
+      font-weight: 700;
+      color: #b91c1c;
     }
 
     .form-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
       gap: 12px;
       margin-bottom: 12px;
     }
 
     label {
       display: block;
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
       color: var(--muted);
       margin-bottom: 5px;
@@ -88,18 +179,18 @@
       padding: 9px 11px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: rgba(7, 22, 27, 0.78);
+      background: rgba(7, 22, 28, 0.82);
       color: var(--text);
       font-size: 13px;
     }
 
-    textarea { min-height: 64px; resize: vertical; }
+    textarea { min-height: 68px; resize: vertical; }
 
     .btn {
       padding: 9px 14px;
       border-radius: 8px;
       border: 1px solid var(--border);
-      background: var(--panel-soft);
+      background: var(--card-soft);
       color: var(--text);
       font-size: 12.5px;
       font-weight: 600;
@@ -110,58 +201,40 @@
       text-decoration: none;
     }
 
-    .btn:hover { filter: brightness(1.1); }
     .btn-primary { background: var(--accent); border-color: #7dd3fc; color: #fff; }
-    .btn-success { background: var(--success); border-color: #6ee7b7; color: #fff; }
+    .btn-success { background: var(--accent-2); border-color: #6ee7b7; color: #fff; }
     .btn-danger { background: var(--danger); border-color: #fda4af; color: #fff; }
 
-    .year-bar {
+    .year-chips {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
       margin-bottom: 14px;
     }
 
-    .year-btn {
+    .year-chip {
       padding: 5px 12px;
       border-radius: 999px;
       border: 1px solid var(--border);
-      background: var(--panel-soft);
+      background: var(--card-soft);
       color: var(--text);
       font-size: 12px;
       cursor: pointer;
     }
 
-    .year-btn.active {
+    .year-chip.active {
       background: var(--accent);
       border-color: #bae6fd;
       color: #fff;
       font-weight: 700;
     }
 
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 10px;
-      margin-bottom: 14px;
-    }
-
-    .stat-box {
-      padding: 12px 14px;
-      border-radius: 9px;
-      background: var(--panel-soft);
-      border: 1px solid var(--border);
-    }
-
-    .stat-label { font-size: 11px; color: var(--muted); }
-    .stat-val { font-size: 16px; font-weight: 700; margin-top: 3px; }
-
     .table-wrap { overflow-x: auto; }
 
     table {
       width: 100%;
       border-collapse: collapse;
-      font-size: 13px;
+      font-size: 12.5px;
     }
 
     th, td {
@@ -172,11 +245,10 @@
     }
 
     th {
-      background: rgba(8, 26, 32, 0.9);
+      background: rgba(8, 25, 31, 0.92);
       color: #bae6fd;
       font-size: 11px;
       text-transform: uppercase;
-      letter-spacing: 0.4px;
     }
 
     .badge {
@@ -185,20 +257,19 @@
       border-radius: 999px;
       background: rgba(14, 165, 233, 0.22);
       border: 1px solid rgba(125, 211, 252, 0.35);
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 600;
     }
 
-    /* Viewer Panel */
     .viewer-box {
-      margin-top: 14px;
+      margin-top: 16px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      background: rgba(6, 19, 24, 0.85);
+      background: rgba(6, 19, 24, 0.88);
       padding: 14px;
     }
 
-    .viewer-header {
+    .viewer-head {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -211,7 +282,7 @@
 
     .viewer-frame {
       width: 100%;
-      height: 540px;
+      height: 520px;
       border: 1px solid var(--border);
       border-radius: 8px;
       background: #0b161a;
@@ -219,161 +290,242 @@
 
     .viewer-img {
       max-width: 100%;
-      max-height: 540px;
+      max-height: 520px;
       display: block;
       margin: 0 auto;
       border-radius: 8px;
     }
 
     .hidden { display: none !important; }
-    .status-text { font-size: 12px; color: var(--muted); }
+    .muted { font-size: 12px; color: var(--muted); }
   </style>
 </head>
 <body>
-  <div class="container">
-    <div class="header">
+  <div class="app">
+    <header class="topbar">
       <div>
-        <h1>Penyimpanan File Dokumen</h1>
-        <p>Simpan file (PDF, JPG, PNG), lihat file langsung di layar, dan cari arsip sesuai tahun.</p>
+        <h1>Sistem Penyimpanan & Arsip Dokumen</h1>
+        <p>PT. ANUGERAH SURYA INDORESOURCES • Gd. Equity Tower Lt. 19 Unit E,F,G,H, SCBD Lot 9 Kav. 52-53, Kebayoran Baru, Jakarta Selatan</p>
       </div>
-      <div class="status-text" id="dbStatus">Memuat IndexedDB...</div>
-    </div>
+      <div class="muted" id="dbStatus">Menyiapkan penyimpanan...</div>
+    </header>
 
-    <!-- Form Simpan File -->
-    <div class="card">
-      <div class="card-title">Simpan File Dokumen Baru</div>
-      <form id="uploadForm" onsubmit="handleSaveFile(event)">
+    <!-- Menu Terpisah (Tidak Menjadi Satu) -->
+    <nav class="nav-tabs" role="tablist">
+      <button type="button" class="nav-tab active" data-section="dashboard" onclick="openSection('dashboard')">
+        1. Dashboard
+      </button>
+      <button type="button" class="nav-tab" data-section="upload" onclick="openSection('upload')">
+        2. Upload Dokumen
+      </button>
+      <button type="button" class="nav-tab" data-section="search" onclick="openSection('search')">
+        3. Pencarian Dokumen (per Tahun)
+      </button>
+    </nav>
+
+    <!-- HALAMAN 1: DASHBOARD -->
+    <section id="section-dashboard" class="page-section">
+      <div class="card">
+        <div class="card-title">Dashboard Ringkasan Arsip & Dokumen</div>
+        <div class="card-sub">Pantau jumlah file tersimpan, sebaran per tahun, dan data acuan dokumen dari foto.</div>
+
+        <div class="kpi-grid" id="dashboardKpis"></div>
+
+        <div class="card-title" style="font-size:14px; margin-bottom:10px;">Acuan Data Dokumen Sesuai Foto</div>
+        <div class="doc-ref-grid">
+          <div class="ref-box">
+            <div class="ref-top">
+              <div class="ref-brand-ctw">CENTENNIAL TOWER</div>
+              <div class="ref-brand-cw">Property Management<br/>CUSHMAN &amp; WAKEFIELD</div>
+            </div>
+            <div><strong>Ref.:</strong> 641/LO/CT/RMD/BM/XII/2026</div>
+            <div><strong>Tanggal:</strong> Jakarta, 1 Desember 2026</div>
+            <div style="margin-top:6px;">
+              <strong>Kepada Yth:</strong><br/>
+              PT. ANUGERAH SURYA INDORESOURCES<br/>
+              Gd. Equity Tower Lt. 19 Unit E,F,G,H<br/>
+              SCBD lot9 Kav.52-53 Senayan<br/>
+              Kebayoran Baru, Jakarta Selatan<br/>
+              <strong>u.p:</strong> Bag.Keuangan
+            </div>
+          </div>
+
+          <div class="ref-box">
+            <div class="ref-top">
+              <div>
+                <div class="ref-brand-ctw">CENTENNIAL TOWER</div>
+                <div style="font-size:10.5px; color:#334155;">
+                  PT. Cakra Nusa Utama • Building Management<br/>
+                  Centennial Tower, Lantai 6, Jl. Gatot Subroto Kav. 24 &amp; 25, Jakarta 12930
+                </div>
+              </div>
+              <div class="ref-brand-cw">Property Management:<br/>CUSHMAN &amp; WAKEFIELD</div>
+            </div>
+            <div><strong>INVOICE No.:</strong> 001758/CTW/UTL/12/2026</div>
+            <div><strong>ISSUE DATE:</strong> 01/12/2026</div>
+            <div><strong>DUE DATE:</strong> 15/12/2026</div>
+            <div style="margin-top:6px;">
+              <strong>Kepada:</strong> ANUGERAH SURYA INDORESOURCES, PT.<br/>
+              Gd Equity Tower Lt.19 Unit E,F,G,H SCBD lot9 Kav.52-53 Senayan, Kebayoran Baru, Jakarta Selatan / 12190<br/>
+              <strong>Unit:</strong> L36-B
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-title">Rekap Jumlah Dokumen per Tahun</div>
+        <div class="card-sub">Klik tahun untuk langsung membuka halaman Pencarian Dokumen pada tahun tersebut.</div>
+        <div id="dashboardYearBreakdown" class="year-chips"></div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 2: TEMPAT UPLOAD DOKUMEN (TERPISAH) -->
+    <section id="section-upload" class="page-section hidden">
+      <div class="card">
+        <div class="card-title">Upload & Simpan File Dokumen</div>
+        <div class="card-sub">Halaman khusus untuk mengunggah file (PDF, JPG, PNG, WebP) beserta metadata tahun dan nomor dokumen.</div>
+
+        <form id="uploadForm" onsubmit="saveUploadedDoc(event)">
+          <div class="form-grid">
+            <div>
+              <label>Tahun Dokumen *</label>
+              <select id="upYear" required></select>
+            </div>
+            <div>
+              <label>Tanggal Dokumen *</label>
+              <input type="date" id="upDate" required />
+            </div>
+            <div>
+              <label>No. Ref / No. Invoice *</label>
+              <input type="text" id="upDocNo" placeholder="Contoh: 001758/CTW/UTL/12/2026" required />
+            </div>
+            <div>
+              <label>Jenis Dokumen</label>
+              <select id="upCategory">
+                <option value="Invoice">Invoice</option>
+                <option value="Surat Reminder">Surat Reminder</option>
+                <option value="Faktur Pajak">Faktur Pajak</option>
+                <option value="Outstanding">List Outstanding</option>
+                <option value="Lainnya">Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label>Unit / Tujuan</label>
+              <input type="text" id="upUnit" value="L36-B • Bag.Keuangan" />
+            </div>
+            <div>
+              <label>Pilih File Dokumen *</label>
+              <input type="file" id="upFile" accept=".pdf,.png,.jpg,.jpeg,.webp" required />
+            </div>
+          </div>
+
+          <div class="form-grid">
+            <div style="grid-column: 1 / -1;">
+              <label>Keterangan / Uraian</label>
+              <textarea id="upNotes" placeholder="Contoh: Tagihan / Reminder Centennial Tower — PT. Anugerah Surya Indoresources"></textarea>
+            </div>
+          </div>
+
+          <div style="display:flex; gap:10px; justify-content:flex-end;">
+            <button type="reset" class="btn">Reset Form</button>
+            <button type="submit" class="btn btn-primary">Simpan File Dokumen</button>
+          </div>
+        </form>
+
+        <div id="uploadFeedback" class="muted" style="margin-top:12px;"></div>
+      </div>
+    </section>
+
+    <!-- HALAMAN 3: TEMPAT PENCARIAN DOKUMEN (TERPISAH) -->
+    <section id="section-search" class="page-section hidden">
+      <div class="card">
+        <div class="card-title">Pencarian Dokumen sesuai Tahun</div>
+        <div class="card-sub">Halaman khusus untuk mencari, menyaring berdasarkan tahun, melihat file, atau mengunduh dokumen tersimpan.</div>
+
+        <label>Filter Cepat Tahun</label>
+        <div class="year-chips" id="searchYearChips"></div>
+
         <div class="form-grid">
           <div>
-            <label>Tahun Dokumen *</label>
-            <select id="inputYear" required></select>
+            <label>Tahun</label>
+            <select id="qYear" onchange="syncYearChipFromSelect()">
+              <option value="">Semua Tahun</option>
+            </select>
           </div>
           <div>
-            <label>Tanggal Dokumen *</label>
-            <input type="date" id="inputDate" required />
-          </div>
-          <div>
-            <label>Judul / No. Dokumen *</label>
-            <input type="text" id="inputTitle" placeholder="Contoh: 001758/CTW/UTL/12/2026" required />
-          </div>
-          <div>
-            <label>Kategori</label>
-            <select id="inputCategory">
+            <label>Jenis Dokumen</label>
+            <select id="qCategory" onchange="renderSearchResults()">
+              <option value="">Semua Jenis</option>
               <option value="Invoice">Invoice</option>
+              <option value="Surat Reminder">Surat Reminder</option>
               <option value="Faktur Pajak">Faktur Pajak</option>
-              <option value="Surat / Reminder">Surat / Reminder</option>
-              <option value="Laporan / Rekap">Laporan / Rekap</option>
+              <option value="Outstanding">List Outstanding</option>
               <option value="Lainnya">Lainnya</option>
             </select>
           </div>
           <div>
-            <label>Pilih File Dokumen *</label>
-            <input type="file" id="inputFile" accept=".pdf,.png,.jpg,.jpeg,.webp" required />
+            <label>Cari No. Dokumen / Nama File / Kata Kunci</label>
+            <input type="text" id="qKeyword" placeholder="Ketik 001758, 641/LO, L36-B, dll..." oninput="renderSearchResults()" />
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" class="btn" style="width:100%; justify-content:center;" onclick="resetSearchFilters()">Reset Pencarian</button>
           </div>
         </div>
 
-        <div class="form-grid">
-          <div style="grid-column: 1 / -1;">
-            <label>Catatan / Keterangan</label>
-            <textarea id="inputNotes" placeholder="Tambahkan catatan singkat agar mudah dicari..."></textarea>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Tahun</th>
+                <th>Tanggal</th>
+                <th>No. Dokumen</th>
+                <th>Jenis</th>
+                <th>Unit / U.P</th>
+                <th>File</th>
+                <th>Keterangan</th>
+                <th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="searchResultBody"></tbody>
+          </table>
+        </div>
+
+        <!-- Penampil File Dokumen -->
+        <div id="fileViewer" class="viewer-box hidden">
+          <div class="viewer-head">
+            <div>
+              <strong id="viewerDocTitle">Pratinjau File</strong>
+              <div class="muted" id="viewerDocMeta"></div>
+            </div>
+            <div style="display:flex; gap:8px;">
+              <a id="viewerDownload" class="btn btn-success" download>Unduh File</a>
+              <button type="button" class="btn btn-danger" onclick="closeFileViewer()">Tutup</button>
+            </div>
           </div>
-        </div>
-
-        <div style="display:flex; gap:8px; justify-content:flex-end;">
-          <button type="reset" class="btn">Bersihkan</button>
-          <button type="submit" class="btn btn-primary">Simpan Dokumen</button>
-        </div>
-      </form>
-    </div>
-
-    <!-- Pencarian Sesuai Tahun -->
-    <div class="card">
-      <div class="card-title">Pencarian Dokumen per Tahun</div>
-
-      <label>Pilih Tahun Cepat</label>
-      <div class="year-bar" id="yearButtons"></div>
-
-      <div class="form-grid">
-        <div>
-          <label>Filter Tahun</label>
-          <select id="filterYear" onchange="syncYearButtonsAndSearch()">
-            <option value="">Semua Tahun</option>
-          </select>
-        </div>
-        <div>
-          <label>Kategori</label>
-          <select id="filterCategory" onchange="renderFileList()">
-            <option value="">Semua Kategori</option>
-            <option value="Invoice">Invoice</option>
-            <option value="Faktur Pajak">Faktur Pajak</option>
-            <option value="Surat / Reminder">Surat / Reminder</option>
-            <option value="Laporan / Rekap">Laporan / Rekap</option>
-            <option value="Lainnya">Lainnya</option>
-          </select>
-        </div>
-        <div>
-          <label>Cari Judul / No. Dokumen / Nama File</label>
-          <input type="text" id="filterKeyword" placeholder="Ketik kata kunci..." oninput="renderFileList()" />
-        </div>
-        <div style="display:flex; align-items:flex-end;">
-          <button type="button" class="btn" style="width:100%; justify-content:center;" onclick="resetFilters()">Reset Pencarian</button>
+          <div id="viewerBody"></div>
         </div>
       </div>
-
-      <div class="stats" id="statsBar"></div>
-
-      <div class="table-wrap">
-        <table>
-          <thead>
-            <tr>
-              <th>Tahun</th>
-              <th>Tanggal</th>
-              <th>Judul / No. Dokumen</th>
-              <th>Kategori</th>
-              <th>Nama File & Ukuran</th>
-              <th>Catatan</th>
-              <th>Aksi</th>
-            </tr>
-          </thead>
-          <tbody id="fileTableBody"></tbody>
-        </table>
-      </div>
-
-      <!-- Panel Penampil File (Viewer) -->
-      <div id="viewerPanel" class="viewer-box hidden">
-        <div class="viewer-header">
-          <div>
-            <strong id="viewerTitle">Pratinjau File</strong>
-            <div class="status-text" id="viewerMeta"></div>
-          </div>
-          <div style="display:flex; gap:8px;">
-            <a id="viewerDownloadBtn" class="btn btn-success" download>Unduh File</a>
-            <button type="button" class="btn btn-danger" onclick="closeViewer()">Tutup File</button>
-          </div>
-        </div>
-        <div id="viewerContent"></div>
-      </div>
-    </div>
+    </section>
   </div>
 
   <script>
-    const DB_NAME = "ArsipDokumenDB_v1";
-    const STORE_NAME = "dokumen";
+    const DB_NAME = "PenyimpananDokumenTerpisah_v1";
+    const STORE_NAME = "arsip_file";
     const YEARS = ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016"];
 
-    let db = null;
-    let allDocs = [];
-    let currentObjectUrl = null;
+    let db;
+    let docs = [];
+    let activeBlobUrl = null;
 
-    function openDatabase() {
+    function openDb() {
       return new Promise((resolve, reject) => {
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = (e) => {
-          const database = e.target.result;
-          if (!database.objectStoreNames.contains(STORE_NAME)) {
-            const store = database.createObjectStore(STORE_NAME, { keyPath: "id" });
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains(STORE_NAME)) {
+            const store = d.createObjectStore(STORE_NAME, { keyPath: "id" });
             store.createIndex("year", "year", { unique: false });
-            store.createIndex("date", "date", { unique: false });
           }
         };
         req.onsuccess = (e) => resolve(e.target.result);
@@ -381,225 +533,264 @@
       });
     }
 
-    function getAllDocsFromDb() {
+    function dbGetAll() {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readonly");
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.getAll();
+        const req = tx.objectStore(STORE_NAME).getAll();
         req.onsuccess = () => resolve(req.result || []);
         req.onerror = () => reject(req.error);
       });
     }
 
-    function addDocToDb(record) {
+    function dbPut(item) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readwrite");
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.add(record);
+        const req = tx.objectStore(STORE_NAME).put(item);
         req.onsuccess = () => resolve();
         req.onerror = () => reject(req.error);
       });
     }
 
-    function deleteDocFromDb(id) {
+    function dbDelete(id) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readwrite");
-        const store = tx.objectStore(STORE_NAME);
-        const req = store.delete(id);
+        const req = tx.objectStore(STORE_NAME).delete(id);
         req.onsuccess = () => resolve();
         req.onerror = () => reject(req.error);
       });
     }
 
-    function initYearSelects() {
-      const inputYear = document.getElementById("inputYear");
-      const filterYear = document.getElementById("filterYear");
-      const yearButtons = document.getElementById("yearButtons");
+    function initYears() {
+      const upYear = document.getElementById("upYear");
+      const qYear = document.getElementById("qYear");
+      const chips = document.getElementById("searchYearChips");
 
-      inputYear.innerHTML = YEARS.map(y => `<option value="${y}">${y}</option>`).join("");
-      filterYear.innerHTML = `<option value="">Semua Tahun</option>` + YEARS.map(y => `<option value="${y}">${y}</option>`).join("");
+      upYear.innerHTML = YEARS.map(y => `<option value="${y}">${y}</option>`).join("");
+      qYear.innerHTML = `<option value="">Semua Tahun</option>` + YEARS.map(y => `<option value="${y}">${y}</option>`).join("");
 
-      yearButtons.innerHTML =
-        `<button type="button" class="year-btn active" data-year="" onclick="pickYear('')">Semua</button>` +
-        YEARS.map(y => `<button type="button" class="year-btn" data-year="${y}" onclick="pickYear('${y}')">${y}</button>`).join("");
+      chips.innerHTML =
+        `<button type="button" class="year-chip active" data-y="" onclick="pickSearchYear('')">Semua Tahun</button>` +
+        YEARS.map(y => `<button type="button" class="year-chip" data-y="${y}" onclick="pickSearchYear('${y}')">${y}</button>`).join("");
 
-      document.getElementById("inputDate").value = new Date().toISOString().slice(0, 10);
+      document.getElementById("upDate").value = "2026-12-01";
     }
 
-    function pickYear(year) {
-      document.getElementById("filterYear").value = year;
-      highlightYearButton(year);
-      renderFileList();
+    function openSection(sectionName) {
+      document.querySelectorAll(".nav-tab").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.section === sectionName);
+      });
+      document.querySelectorAll(".page-section").forEach(sec => {
+        sec.classList.toggle("hidden", sec.id !== "section-" + sectionName);
+      });
+      if (sectionName === "dashboard") renderDashboard();
+      if (sectionName === "search") renderSearchResults();
     }
 
-    function syncYearButtonsAndSearch() {
-      const year = document.getElementById("filterYear").value;
-      highlightYearButton(year);
-      renderFileList();
+    function pickSearchYear(year) {
+      document.getElementById("qYear").value = year;
+      updateChipState(year);
+      renderSearchResults();
     }
 
-    function highlightYearButton(year) {
-      document.querySelectorAll(".year-btn").forEach(btn => {
-        btn.classList.toggle("active", btn.dataset.year === year);
+    function syncYearChipFromSelect() {
+      const y = document.getElementById("qYear").value;
+      updateChipState(y);
+      renderSearchResults();
+    }
+
+    function updateChipState(year) {
+      document.querySelectorAll("#searchYearChips .year-chip").forEach(b => {
+        b.classList.toggle("active", b.dataset.y === year);
       });
     }
 
-    function resetFilters() {
-      document.getElementById("filterYear").value = "";
-      document.getElementById("filterCategory").value = "";
-      document.getElementById("filterKeyword").value = "";
-      highlightYearButton("");
-      renderFileList();
+    function resetSearchFilters() {
+      document.getElementById("qYear").value = "";
+      document.getElementById("qCategory").value = "";
+      document.getElementById("qKeyword").value = "";
+      updateChipState("");
+      renderSearchResults();
     }
 
-    async function handleSaveFile(e) {
+    async function saveUploadedDoc(e) {
       e.preventDefault();
-      const fileInput = document.getElementById("inputFile");
-      const file = fileInput.files[0];
+      const file = document.getElementById("upFile").files[0];
       if (!file) return;
 
       const record = {
-        id: "doc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
-        year: document.getElementById("inputYear").value,
-        date: document.getElementById("inputDate").value,
-        title: document.getElementById("inputTitle").value.trim(),
-        category: document.getElementById("inputCategory").value,
-        notes: document.getElementById("inputNotes").value.trim(),
+        id: "doc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
+        year: document.getElementById("upYear").value,
+        date: document.getElementById("upDate").value,
+        docNo: document.getElementById("upDocNo").value.trim(),
+        category: document.getElementById("upCategory").value,
+        unit: document.getElementById("upUnit").value.trim(),
+        notes: document.getElementById("upNotes").value.trim(),
         fileName: file.name,
         fileType: file.type || "application/octet-stream",
         fileSize: file.size,
-        blob: file,
-        createdAt: new Date().toISOString()
+        blob: file
       };
 
-      await addDocToDb(record);
-      allDocs = await getAllDocsFromDb();
+      await dbPut(record);
+      docs = await dbGetAll();
       document.getElementById("uploadForm").reset();
-      document.getElementById("inputDate").value = new Date().toISOString().slice(0, 10);
-      renderFileList();
-      document.getElementById("dbStatus").textContent = `Tersimpan: ${record.fileName} (${record.year})`;
+      document.getElementById("upDate").value = "2026-12-01";
+      document.getElementById("upUnit").value = "L36-B • Bag.Keuangan";
+      document.getElementById("uploadFeedback").textContent =
+        `File "${record.fileName}" (${record.docNo} • Tahun ${record.year}) berhasil disimpan. Silakan buka tab "3. Pencarian Dokumen" untuk melihat file.`;
+      updateStatus();
+      renderDashboard();
     }
 
-    function getFilteredDocs() {
-      const year = document.getElementById("filterYear").value;
-      const category = document.getElementById("filterCategory").value;
-      const kw = (document.getElementById("filterKeyword").value || "").toLowerCase().trim();
+    function formatBytes(b) {
+      if (!b) return "0 KB";
+      if (b < 1024 * 1024) return (b / 1024).toFixed(1) + " KB";
+      return (b / (1024 * 1024)).toFixed(2) + " MB";
+    }
 
-      return allDocs
+    function renderDashboard() {
+      const totalFiles = docs.length;
+      const totalSize = docs.reduce((s, d) => s + (d.fileSize || 0), 0);
+      const count2026 = docs.filter(d => String(d.year) === "2026").length;
+      const activeYears = new Set(docs.map(d => String(d.year))).size;
+
+      document.getElementById("dashboardKpis").innerHTML = `
+        <div class="kpi-box">
+          <div class="kpi-label">Total File Tersimpan</div>
+          <div class="kpi-val">${totalFiles} Dokumen</div>
+          <div class="kpi-note">Tersimpan di penyimpanan browser</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Dokumen Tahun 2026</div>
+          <div class="kpi-val">${count2026} File</div>
+          <div class="kpi-note">Ref. 641/LO/CT/RMD/BM/XII/2026 &amp; Inv. 001758</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Tahun Tercatat</div>
+          <div class="kpi-val">${activeYears} Tahun</div>
+          <div class="kpi-note">Rentang filter tersedia: 2016–2026</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-label">Total Kapasitas File</div>
+          <div class="kpi-val">${formatBytes(totalSize)}</div>
+          <div class="kpi-note">PDF &amp; gambar terarsip</div>
+        </div>
+      `;
+
+      document.getElementById("dashboardYearBreakdown").innerHTML = YEARS.map(y => {
+        const n = docs.filter(d => String(d.year) === y).length;
+        return `<button type="button" class="year-chip" onclick="jumpToSearchYear('${y}')">${y} (${n})</button>`;
+      }).join("");
+    }
+
+    function jumpToSearchYear(year) {
+      openSection("search");
+      pickSearchYear(year);
+    }
+
+    function renderSearchResults() {
+      const year = document.getElementById("qYear").value;
+      const category = document.getElementById("qCategory").value;
+      const kw = (document.getElementById("qKeyword").value || "").toLowerCase().trim();
+
+      const filtered = docs
         .filter(d => {
           if (year && String(d.year) !== String(year)) return false;
           if (category && d.category !== category) return false;
           if (kw) {
-            const hay = `${d.year} ${d.date} ${d.title} ${d.category} ${d.fileName} ${d.notes}`.toLowerCase();
+            const hay = `${d.year} ${d.date} ${d.docNo} ${d.category} ${d.unit} ${d.fileName} ${d.notes}`.toLowerCase();
             if (!hay.includes(kw)) return false;
           }
           return true;
         })
         .sort((a, b) => (b.date || "").localeCompare(a.date || ""));
-    }
 
-    function formatSize(bytes) {
-      if (!bytes) return "0 KB";
-      if (bytes < 1024 * 1024) return (bytes / 1024).toFixed(1) + " KB";
-      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
-    }
-
-    function renderFileList() {
-      const list = getFilteredDocs();
-      const tbody = document.getElementById("fileTableBody");
-      const statsBar = document.getElementById("statsBar");
-      const activeYear = document.getElementById("filterYear").value || "Semua Tahun";
-      const totalBytes = list.reduce((sum, item) => sum + (item.fileSize || 0), 0);
-
-      statsBar.innerHTML = `
-        <div class="stat-box"><div class="stat-label">Tahun Pencarian</div><div class="stat-val">${escapeHtml(activeYear)}</div></div>
-        <div class="stat-box"><div class="stat-label">Jumlah Dokumen</div><div class="stat-val">${list.length} File</div></div>
-        <div class="stat-box"><div class="stat-label">Total Ukuran File</div><div class="stat-val">${formatSize(totalBytes)}</div></div>
-      `;
-
-      if (!list.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:22px;">Belum ada file dokumen yang cocok dengan pencarian tahun/filter ini.</td></tr>`;
+      const tbody = document.getElementById("searchResultBody");
+      if (!filtered.length) {
+        tbody.innerHTML = `<tr><td colspan="8" style="text-align:center; color:var(--muted); padding:22px;">Tidak ada dokumen ditemukan untuk filter yang dipilih.</td></tr>`;
         return;
       }
 
-      tbody.innerHTML = list.map(d => `
+      tbody.innerHTML = filtered.map(d => `
         <tr>
-          <td><span class="badge">${escapeHtml(d.year)}</span></td>
-          <td>${escapeHtml(d.date)}</td>
-          <td><strong>${escapeHtml(d.title)}</strong></td>
-          <td>${escapeHtml(d.category)}</td>
-          <td>${escapeHtml(d.fileName)}<br><span class="status-text">${formatSize(d.fileSize)}</span></td>
-          <td>${escapeHtml(d.notes || "-")}</td>
+          <td><span class="badge">${esc(d.year)}</span></td>
+          <td>${esc(d.date)}</td>
+          <td><strong>${esc(d.docNo)}</strong></td>
+          <td>${esc(d.category)}</td>
+          <td>${esc(d.unit || "-")}</td>
+          <td>${esc(d.fileName)}<br><span class="muted">${formatBytes(d.fileSize)}</span></td>
+          <td>${esc(d.notes || "-")}</td>
           <td style="white-space:nowrap;">
-            <button type="button" class="btn btn-primary" onclick="viewFile('${d.id}')">Lihat File</button>
-            <button type="button" class="btn btn-danger" onclick="removeFile('${d.id}')">Hapus</button>
+            <button type="button" class="btn btn-primary" onclick="previewDoc('${d.id}')">Lihat File</button>
+            <button type="button" class="btn btn-danger" onclick="deleteDoc('${d.id}')">Hapus</button>
           </td>
         </tr>
       `).join("");
     }
 
-    function viewFile(id) {
-      const doc = allDocs.find(x => x.id === id);
-      if (!doc || !doc.blob) return;
+    function previewDoc(id) {
+      const item = docs.find(d => d.id === id);
+      if (!item || !item.blob) return;
 
-      if (currentObjectUrl) {
-        URL.revokeObjectURL(currentObjectUrl);
-      }
-      currentObjectUrl = URL.createObjectURL(doc.blob);
+      if (activeBlobUrl) URL.revokeObjectURL(activeBlobUrl);
+      activeBlobUrl = URL.createObjectURL(item.blob);
 
-      const panel = document.getElementById("viewerPanel");
-      const content = document.getElementById("viewerContent");
-      const downloadBtn = document.getElementById("viewerDownloadBtn");
+      document.getElementById("viewerDocTitle").textContent = `${item.docNo} — ${item.fileName}`;
+      document.getElementById("viewerDocMeta").textContent =
+        `Tahun: ${item.year} • Tanggal: ${item.date} • Jenis: ${item.category} • Unit: ${item.unit || "-"}`;
 
-      document.getElementById("viewerTitle").textContent = `${doc.title} — ${doc.fileName}`;
-      document.getElementById("viewerMeta").textContent = `Tahun: ${doc.year} • Tanggal: ${doc.date} • Kategori: ${doc.category}`;
-      downloadBtn.href = currentObjectUrl;
-      downloadBtn.download = doc.fileName;
+      const dl = document.getElementById("viewerDownload");
+      dl.href = activeBlobUrl;
+      dl.download = item.fileName;
 
-      if (doc.fileType.includes("pdf") || doc.fileName.toLowerCase().endsWith(".pdf")) {
-        content.innerHTML = `<iframe class="viewer-frame" src="${currentObjectUrl}" title="Pratinjau PDF"></iframe>`;
-      } else if (doc.fileType.startsWith("image/")) {
-        content.innerHTML = `<img class="viewer-img" src="${currentObjectUrl}" alt="${escapeHtml(doc.fileName)}" />`;
+      const body = document.getElementById("viewerBody");
+      if (item.fileType.includes("pdf") || item.fileName.toLowerCase().endsWith(".pdf")) {
+        body.innerHTML = `<iframe class="viewer-frame" src="${activeBlobUrl}" title="Pratinjau PDF"></iframe>`;
+      } else if (item.fileType.startsWith("image/")) {
+        body.innerHTML = `<img class="viewer-img" src="${activeBlobUrl}" alt="${esc(item.fileName)}" />`;
       } else {
-        content.innerHTML = `<p class="status-text">Pratinjau langsung hanya tersedia untuk PDF dan gambar. Silakan klik <strong>Unduh File</strong> untuk membuka ${escapeHtml(doc.fileName)}.</p>`;
+        body.innerHTML = `<p class="muted">Pratinjau langsung tersedia untuk file PDF dan gambar. Gunakan tombol <strong>Unduh File</strong> untuk membuka file ini.</p>`;
       }
 
-      panel.classList.remove("hidden");
-      panel.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      document.getElementById("fileViewer").classList.remove("hidden");
+      document.getElementById("fileViewer").scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
 
-    function closeViewer() {
-      document.getElementById("viewerPanel").classList.add("hidden");
-      document.getElementById("viewerContent").innerHTML = "";
-      if (currentObjectUrl) {
-        URL.revokeObjectURL(currentObjectUrl);
-        currentObjectUrl = null;
+    function closeFileViewer() {
+      document.getElementById("fileViewer").classList.add("hidden");
+      document.getElementById("viewerBody").innerHTML = "";
+      if (activeBlobUrl) {
+        URL.revokeObjectURL(activeBlobUrl);
+        activeBlobUrl = null;
       }
     }
 
-    async function removeFile(id) {
-      if (!confirm("Hapus file dokumen ini dari penyimpanan?")) return;
-      await deleteDocFromDb(id);
-      allDocs = await getAllDocsFromDb();
-      renderFileList();
+    async function deleteDoc(id) {
+      if (!confirm("Hapus dokumen ini dari penyimpanan?")) return;
+      await dbDelete(id);
+      docs = await dbGetAll();
+      updateStatus();
+      renderDashboard();
+      renderSearchResults();
     }
 
-    function escapeHtml(str) {
-      return String(str || "").replace(/[&<>"']/g, m => ({
+    function updateStatus() {
+      document.getElementById("dbStatus").textContent = `Penyimpanan Aktif • ${docs.length} File`;
+    }
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
         "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
-      }[m]));
+      }[c]));
     }
 
-    (async function boot() {
-      initYearSelects();
-      try {
-        db = await openDatabase();
-        allDocs = await getAllDocsFromDb();
-        document.getElementById("dbStatus").textContent = `Penyimpanan Aktif • ${allDocs.length} Dokumen`;
-        renderFileList();
-      } catch (err) {
-        document.getElementById("dbStatus").textContent = "Gagal membuka penyimpanan browser";
-      }
+    (async function init() {
+      initYears();
+      db = await openDb();
+      docs = await dbGetAll();
+      updateStatus();
+      renderDashboard();
+      renderSearchResults();
     })();
   </script>
 </body>
