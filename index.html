@@ -372,6 +372,12 @@
       font-weight: 600;
     }
 
+    .danger-zone {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+
     .muted { font-size: 12px; color: var(--muted); }
     .hidden { display: none !important; }
 
@@ -585,6 +591,12 @@
             </div>
           </div>
           <button type="button" class="btn btn-primary" onclick="saveConfig()">Simpan Setup</button>
+
+          <div class="danger-zone">
+            <div class="panel-title" style="font-size:15px;">Pembersihan Penyimpanan</div>
+            <div class="panel-desc" id="setupStorageInfo">Hapus seluruh file dokumen yang tersimpan di browser ini.</div>
+            <button type="button" class="btn btn-danger" onclick="wipeAllFiles()">Hapus Semua</button>
+          </div>
         </div>
       </section>
 
@@ -661,6 +673,15 @@
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readwrite");
         const req = tx.objectStore(STORE_NAME).delete(id);
+        req.onsuccess = () => resolve();
+        req.onerror = (e) => reject(e.target.error);
+      });
+    }
+
+    function clearStore() {
+      return new Promise((resolve, reject) => {
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const req = tx.objectStore(STORE_NAME).clear();
         req.onsuccess = () => resolve();
         req.onerror = (e) => reject(e.target.error);
       });
@@ -904,6 +925,7 @@
       records = await fetchAllRecords();
       resetFormFields();
       renderDocsTable();
+      renderSetupInfo();
       updateBar(`File "${rec.fileName}" (${rec.docNumber}) tersimpan ke tahun ${rec.year}.`);
     }
 
@@ -1007,6 +1029,7 @@
       await deleteRecord(id);
       records = await fetchAllRecords();
       renderDocsTable();
+      renderSetupInfo();
       updateBar("File dihapus.");
     }
 
@@ -1033,6 +1056,24 @@
       const mb = (totalBytes / (1024 * 1024)).toFixed(2);
       document.getElementById("backupSummary").textContent =
         `Siap backup ${records.length} file (${mb} MB) beserta metadata arsip.`;
+    }
+
+    function renderSetupInfo() {
+      const totalBytes = records.reduce((s, r) => s + (r.fileSize || 0), 0);
+      const mb = (totalBytes / (1024 * 1024)).toFixed(2);
+      document.getElementById("setupStorageInfo").textContent =
+        `Saat ini tersimpan ${records.length} file (${mb} MB). Klik Hapus Semua untuk mengosongkan penyimpanan.`;
+    }
+
+    async function wipeAllFiles() {
+      if (!confirm("Hapus semua file yang tersimpan? Tindakan ini tidak dapat dibatalkan.")) return;
+      await clearStore();
+      records = [];
+      closeViewerBox();
+      renderDocsTable();
+      renderBackup();
+      renderSetupInfo();
+      updateBar("Semua file berhasil dihapus.");
     }
 
     function blobToDataUrl(blob) {
@@ -1114,6 +1155,7 @@
         records = await fetchAllRecords();
         renderDocsTable();
         renderBackup();
+        renderSetupInfo();
         e.target.value = "";
         updateBar(`Berhasil memulihkan ${restoredCount} file dari backup.`);
       } catch (_) {
@@ -1199,6 +1241,7 @@
       document.getElementById("tab-" + name).classList.remove("hidden");
       if (name === "tabrek") renderTabrek();
       if (name === "backup") renderBackup();
+      if (name === "setup") renderSetupInfo();
     }
 
     function setThemeMode(mode, persist = true) {
@@ -1243,6 +1286,7 @@
       db = await initDb();
       records = await fetchAllRecords();
       renderDocsTable();
+      renderSetupInfo();
       updateBar(`Siap • ${records.length} file tersimpan • No. Ref otomatis terisi saat pilih file.`);
     })();
   </script>
