@@ -372,6 +372,12 @@
       font-weight: 600;
     }
 
+    .alert-bar.ok {
+      background: rgba(5, 150, 105, 0.35);
+      border-color: rgba(110, 231, 183, 0.45);
+      color: #ecfdf5;
+    }
+
     .muted { font-size: 12px; color: var(--muted); }
     .hidden { display: none !important; }
 
@@ -466,7 +472,7 @@
 
             <div style="display:flex; gap:8px; justify-content:flex-end;">
               <button type="button" class="btn" onclick="resetFormFields()">Bersihkan</button>
-              <button type="submit" class="btn btn-primary">Simpan File</button>
+              <button type="submit" id="saveFileBtn" class="btn btn-primary">Simpan File</button>
             </div>
           </form>
           <div id="autoDetectStatus" class="muted" style="margin-top:8px;">Menunggu file dipilih...</div>
@@ -474,7 +480,7 @@
 
         <div class="panel">
           <div class="panel-title">Pencarian File Sesuai Tahun &amp; Lihat File</div>
-          <div class="panel-desc">Klik tahun atau gunakan kolom pencarian untuk menyaring file dan membukanya langsung.</div>
+          <div class="panel-desc">Klik tahun atau gunakan kolom pencarian No. Ref (dengan pilihan nomor sesuai tahun) untuk menyaring file dan membukanya langsung.</div>
 
           <div class="year-row" id="yearFilterChips"></div>
 
@@ -486,8 +492,15 @@
               </select>
             </div>
             <div>
-              <label for="filterTextInput">Cari No. Ref / No. Dokumen / Nama File</label>
-              <input type="text" id="filterTextInput" placeholder="Ketik nomor dokumen atau kata kunci..." oninput="renderDocsTable()" />
+              <label for="filterRefSelect">Pilihan No. Ref (Sesuai Tahun)</label>
+              <select id="filterRefSelect" onchange="applySelectedRefFilter()">
+                <option value="">— Semua No. Ref di Tahun Ini —</option>
+              </select>
+            </div>
+            <div>
+              <label for="filterTextInput">Cari No. Ref / Nama File / Kata Kunci</label>
+              <input type="text" id="filterTextInput" list="refNumberOptions" placeholder="Ketik atau pilih nomor dokumen..." oninput="renderDocsTable()" />
+              <datalist id="refNumberOptions"></datalist>
             </div>
             <div style="display:flex; align-items:flex-end;">
               <button type="button" class="btn" style="width:100%; justify-content:center;" onclick="clearSearch()">Reset Filter</button>
@@ -609,14 +622,14 @@
         </div>
       </section>
 
-      <div class="alert-bar" id="statusBar">
+      <div class="alert-bar ok" id="statusBar">
         Siap • Penyimpanan IndexedDB aktif • No. Ref otomatis terisi saat file dipilih.
       </div>
     </main>
   </div>
 
   <script>
-    const DB_NAME = "PenyimpananFileMenuUtama_v1";
+    const DB_NAME = "PenyimpananFileMenuUtama_v2";
     const STORE_NAME = "files";
     const THEME_KEY = "menu_utama_theme_v1";
     const CFG_KEY = "menu_utama_cfg_v1";
@@ -647,6 +660,10 @@
 
     function initDb() {
       return new Promise((resolve, reject) => {
+        if (!window.indexedDB) {
+          reject(new Error("Browser tidak mendukung IndexedDB"));
+          return;
+        }
         const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = (e) => {
           const d = e.target.result;
@@ -656,7 +673,7 @@
           }
         };
         req.onsuccess = (e) => resolve(e.target.result);
-        req.onerror = (e) => reject(e.target.error);
+        req.onerror = (e) => reject(e.target.error || new Error("Gagal membuka IndexedDB"));
       });
     }
 
@@ -665,16 +682,18 @@
         const tx = db.transaction(STORE_NAME, "readonly");
         const req = tx.objectStore(STORE_NAME).getAll();
         req.onsuccess = () => resolve(req.result || []);
-        req.onerror = (e) => reject(e.target.error);
+        req.onerror = (e) => reject(e.target.error || new Error("Gagal membaca data arsip"));
       });
     }
 
     function putRecord(rec) {
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readwrite");
+        tx.onabort = () => reject(tx.error || new Error("Transaksi penyimpanan dibatalkan"));
+        tx.onerror = () => reject(tx.error || new Error("Gagal menyimpan ke IndexedDB"));
         const req = tx.objectStore(STORE_NAME).put(rec);
         req.onsuccess = () => resolve();
-        req.onerror = (e) => reject(e.target.error);
+        req.onerror = (e) => reject(e.target.error || new Error("Gagal menyimpan record"));
       });
     }
 
@@ -683,7 +702,7 @@
         const tx = db.transaction(STORE_NAME, "readwrite");
         const req = tx.objectStore(STORE_NAME).delete(id);
         req.onsuccess = () => resolve();
-        req.onerror = (e) => reject(e.target.error);
+        req.onerror = (e) => reject(e.target.error || new Error("Gagal menghapus record"));
       });
     }
 
@@ -692,8 +711,19 @@
         const tx = db.transaction(STORE_NAME, "readwrite");
         const req = tx.objectStore(STORE_NAME).clear();
         req.onsuccess = () => resolve();
-        req.onerror = (e) => reject(e.target.error);
+        req.onerror = (e) => reject(e.target.error || new Error("Gagal mengosongkan penyimpanan"));
       });
+    }
+
+    function getRecordBlob(rec) {
+      if (!rec) return null;
+      if (rec.fileBuffer instanceof ArrayBuffer) {
+        return new Blob([rec.fileBuffer], { type: rec.fileType || "application/octet-stream" });
+      }
+      if (rec.blob instanceof Blob) {
+        return rec.blob;
+      }
+      return null;
     }
 
     function todayIso() {
@@ -910,42 +940,118 @@
 
     async function saveFileRecord(e) {
       e.preventDefault();
-      const file = document.getElementById("fileInput").files[0];
-      const docNumber = normalizeSlashCode(document.getElementById("docNumber").value);
-      if (!file || !docNumber) {
-        updateBar("Lengkapi file dan No. Ref / No. Dokumen terlebih dahulu.");
-        return;
+      const saveBtn = document.getElementById("saveFileBtn");
+      const statusEl = document.getElementById("autoDetectStatus");
+
+      try {
+        if (!db) {
+          db = await initDb();
+        }
+
+        const fileInputEl = document.getElementById("fileInput");
+        const file = fileInputEl.files && fileInputEl.files[0];
+        const docNumber = normalizeSlashCode(document.getElementById("docNumber").value);
+        const yearVal = document.getElementById("docYear").value || "2026";
+        const dateVal = document.getElementById("docDate").value || todayIso();
+        const categoryVal = document.getElementById("docCategory").value || "Lainnya";
+        const notesVal = document.getElementById("docNotes").value.trim();
+
+        if (!file) {
+          updateBar("Pilih file PDF atau gambar terlebih dahulu.", true);
+          return;
+        }
+        if (!docNumber) {
+          updateBar("No. Ref / No. Dokumen tidak boleh kosong.", true);
+          return;
+        }
+
+        saveBtn.disabled = true;
+        saveBtn.textContent = "Menyimpan...";
+        statusEl.textContent = `Menyimpan "${file.name}" ke IndexedDB...`;
+
+        const fileBuffer = await file.arrayBuffer();
+
+        const rec = {
+          id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+          docNumber,
+          year: String(yearVal),
+          date: dateVal,
+          category: categoryVal,
+          notes: notesVal,
+          fileName: file.name,
+          fileType: file.type || "application/octet-stream",
+          fileSize: file.size,
+          fileBuffer,
+          posted: false
+        };
+
+        await putRecord(rec);
+        records = await fetchAllRecords();
+        resetFormFields();
+        refreshRefOptionsByYear();
+        renderDocsTable();
+        updateBar(`File "${rec.fileName}" (${rec.docNumber}) berhasil tersimpan ke tahun ${rec.year}.`, false);
+      } catch (err) {
+        const msg = err && err.message ? err.message : "Terjadi kesalahan saat menyimpan file.";
+        statusEl.textContent = `Gagal menyimpan: ${msg}`;
+        updateBar(`Error simpan file: ${msg}`, true);
+      } finally {
+        saveBtn.disabled = false;
+        saveBtn.textContent = "Simpan File";
+      }
+    }
+
+    function refreshRefOptionsByYear() {
+      const yr = document.getElementById("filterYearSelect").value;
+      const refSelect = document.getElementById("filterRefSelect");
+      const datalist = document.getElementById("refNumberOptions");
+      const prevSelected = refSelect.value;
+
+      const matchingRefs = Array.from(
+        new Set(
+          records
+            .filter(r => !yr || String(r.year) === String(yr))
+            .map(r => (r.docNumber || "").trim())
+            .filter(Boolean)
+        )
+      ).sort((a, b) => a.localeCompare(b, "id", { numeric: true }));
+
+      refSelect.innerHTML =
+        `<option value="">${yr ? `— Semua No. Ref Tahun ${yr} (${matchingRefs.length}) —` : `— Semua No. Ref (${matchingRefs.length}) —`}</option>` +
+        matchingRefs.map(ref => `<option value="${esc(ref)}">${esc(ref)}</option>`).join("");
+
+      if (prevSelected && matchingRefs.includes(prevSelected)) {
+        refSelect.value = prevSelected;
+      } else {
+        refSelect.value = "";
       }
 
-      const rec = {
-        id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        docNumber,
-        year: document.getElementById("docYear").value,
-        date: document.getElementById("docDate").value || todayIso(),
-        category: document.getElementById("docCategory").value,
-        notes: document.getElementById("docNotes").value.trim(),
-        fileName: file.name,
-        fileType: file.type || "application/octet-stream",
-        fileSize: file.size,
-        blob: file,
-        posted: false
-      };
+      datalist.innerHTML = matchingRefs.map(ref => `<option value="${esc(ref)}"></option>`).join("");
+    }
 
-      await putRecord(rec);
-      records = await fetchAllRecords();
-      resetFormFields();
+    function applySelectedRefFilter() {
+      const chosenRef = document.getElementById("filterRefSelect").value;
+      const textInput = document.getElementById("filterTextInput");
+      if (chosenRef) {
+        textInput.value = chosenRef;
+      } else if (textInput.value && records.some(r => r.docNumber === textInput.value)) {
+        textInput.value = "";
+      }
       renderDocsTable();
-      updateBar(`File "${rec.fileName}" (${rec.docNumber}) tersimpan ke tahun ${rec.year}.`);
     }
 
     function pickYearChip(yr) {
       document.getElementById("filterYearSelect").value = yr;
+      document.getElementById("filterRefSelect").value = "";
       highlightChip(yr);
+      refreshRefOptionsByYear();
       renderDocsTable();
     }
 
     function syncYearFilter() {
+      document.getElementById("filterRefSelect").value = "";
       highlightChip(document.getElementById("filterYearSelect").value);
+      refreshRefOptionsByYear();
       renderDocsTable();
     }
 
@@ -955,18 +1061,22 @@
 
     function clearSearch() {
       document.getElementById("filterYearSelect").value = "";
+      document.getElementById("filterRefSelect").value = "";
       document.getElementById("filterTextInput").value = "";
       highlightChip("");
+      refreshRefOptionsByYear();
       renderDocsTable();
     }
 
     function renderDocsTable() {
       const yr = document.getElementById("filterYearSelect").value;
+      const selectedRef = (document.getElementById("filterRefSelect").value || "").toLowerCase().trim();
       const kw = (document.getElementById("filterTextInput").value || "").toLowerCase().trim();
 
       const filtered = records
         .filter(r => {
           if (yr && String(r.year) !== String(yr)) return false;
+          if (selectedRef && (r.docNumber || "").toLowerCase().trim() !== selectedRef) return false;
           if (kw) {
             const hay = `${r.year} ${r.date} ${r.docNumber} ${r.category} ${r.fileName} ${r.notes}`.toLowerCase();
             if (!hay.includes(kw)) return false;
@@ -977,7 +1087,7 @@
 
       const tbody = document.getElementById("docsTableBody");
       if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:20px;">Belum ada file yang sesuai pencarian tahun/kata kunci.</td></tr>`;
+        tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--muted); padding:20px;">Belum ada file yang sesuai pencarian tahun/No. Ref/kata kunci.</td></tr>`;
         return;
       }
 
@@ -999,10 +1109,14 @@
 
     function viewStoredFile(id) {
       const rec = records.find(x => x.id === id);
-      if (!rec || !rec.blob) return;
+      const blob = getRecordBlob(rec);
+      if (!rec || !blob) {
+        updateBar("Konten file tidak ditemukan pada data tersimpan.", true);
+        return;
+      }
 
       if (currentUrl) URL.revokeObjectURL(currentUrl);
-      currentUrl = URL.createObjectURL(rec.blob);
+      currentUrl = URL.createObjectURL(blob);
 
       document.getElementById("viewerTitle").textContent = `${rec.docNumber} — ${rec.fileName}`;
       document.getElementById("viewerInfo").textContent = `Tahun: ${rec.year} | Tanggal: ${rec.date} | Kategori: ${rec.category}`;
@@ -1012,9 +1126,9 @@
       dl.download = rec.fileName;
 
       const stage = document.getElementById("viewerStage");
-      if (rec.fileType.includes("pdf") || rec.fileName.toLowerCase().endsWith(".pdf")) {
+      if ((rec.fileType || "").includes("pdf") || (rec.fileName || "").toLowerCase().endsWith(".pdf")) {
         stage.innerHTML = `<iframe class="pdf-frame" src="${currentUrl}" title="Pratinjau PDF"></iframe>`;
-      } else if (rec.fileType.startsWith("image/")) {
+      } else if ((rec.fileType || "").startsWith("image/")) {
         stage.innerHTML = `<img class="img-preview" src="${currentUrl}" alt="${esc(rec.fileName)}" />`;
       } else {
         stage.innerHTML = `<p class="muted">Pratinjau langsung mendukung PDF dan gambar. Klik <strong>Unduh File</strong> untuk membuka file ini.</p>`;
@@ -1037,8 +1151,9 @@
       if (!confirm("Hapus file ini dari penyimpanan?")) return;
       await deleteRecord(id);
       records = await fetchAllRecords();
+      refreshRefOptionsByYear();
       renderDocsTable();
-      updateBar("File dihapus.");
+      updateBar("File dihapus.", false);
     }
 
     function renderTabrek() {
@@ -1101,7 +1216,7 @@
     }
 
     function exportJsonBackup() {
-      const metaOnly = records.map(({ blob, ...rest }) => rest);
+      const metaOnly = records.map(({ blob, fileBuffer, ...rest }) => rest);
       triggerDownload("arsip_dokumen_metadata.json", JSON.stringify(metaOnly, null, 2), "application/json");
     }
 
@@ -1134,9 +1249,10 @@
       await clearStore();
       records = [];
       closeViewerBox();
+      refreshRefOptionsByYear();
       renderDocsTable();
       renderUtility();
-      updateBar("Semua file telah dihapus.");
+      updateBar("Semua file telah dihapus.", false);
     }
 
     function saveConfig() {
@@ -1146,7 +1262,7 @@
       };
       localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
       document.getElementById("sidebarMeta").textContent = cfg.label;
-      updateBar("Pengaturan setup disimpan.");
+      updateBar("Pengaturan setup disimpan.", false);
     }
 
     function loadConfig() {
@@ -1166,13 +1282,13 @@
         window.open(url, "_blank", "noopener,noreferrer");
       } else {
         selectTab("setup");
-        updateBar("Isi URL Google Sheet pada menu 6. Setup terlebih dahulu.");
+        updateBar("Isi URL Google Sheet pada menu 6. Setup terlebih dahulu.", true);
       }
     }
 
     function exitSession() {
       closeViewerBox();
-      updateBar("Sesi ditutup. Seluruh file tetap aman tersimpan di browser.");
+      updateBar("Sesi ditutup. Seluruh file tetap aman tersimpan di browser.", false);
     }
 
     function selectTab(name) {
@@ -1208,8 +1324,10 @@
       }
     }
 
-    function updateBar(msg) {
-      document.getElementById("statusBar").textContent = msg;
+    function updateBar(msg, isError = false) {
+      const bar = document.getElementById("statusBar");
+      bar.textContent = msg;
+      bar.classList.toggle("ok", !isError);
     }
 
     function esc(s) {
@@ -1223,10 +1341,16 @@
       loadTheme();
       loadConfig();
       document.getElementById("fileInput").addEventListener("change", handleFileSelected);
-      db = await initDb();
-      records = await fetchAllRecords();
-      renderDocsTable();
-      updateBar(`Siap • ${records.length} file tersimpan • No. Ref otomatis terisi saat pilih file.`);
+      try {
+        db = await initDb();
+        records = await fetchAllRecords();
+        refreshRefOptionsByYear();
+        renderDocsTable();
+        updateBar(`Siap • ${records.length} file tersimpan • No. Ref otomatis terisi saat pilih file.`, false);
+      } catch (err) {
+        const msg = err && err.message ? err.message : "Gagal menginisialisasi penyimpanan";
+        updateBar(`Error IndexedDB: ${msg}`, true);
+      }
     })();
   </script>
 </body>
