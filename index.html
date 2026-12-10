@@ -317,29 +317,6 @@
       text-transform: uppercase;
     }
 
-    .group-row td {
-      background: rgba(13, 148, 136, 0.22);
-      color: #ecfdf5;
-      font-weight: 700;
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .subtotal-row td {
-      background: rgba(7, 24, 23, 0.65);
-      color: #a7f3d0;
-      font-weight: 700;
-    }
-
-    .grandtotal-row td {
-      background: rgba(13, 148, 136, 0.32);
-      color: #ffffff;
-      font-weight: 800;
-      border-top: 2px solid var(--border);
-    }
-
-    .num-right { text-align: right; white-space: nowrap; }
-
     .badge {
       display: inline-block;
       padding: 2px 8px;
@@ -499,114 +476,6 @@
           <div id="autoDetectStatus" class="muted" style="margin-top:8px;">Menunggu file dipilih...</div>
         </div>
 
-        <!-- Penyimpanan Data Excel Dikelompokkan per Nama PT & Unit -->
-        <div class="panel">
-          <div class="panel-title">Input Data Tagihan / Outstanding (Dikelompokkan per Nama PT &amp; Unit)</div>
-          <div class="panel-desc">
-            Simpan data seperti format Excel (<strong>Nama PT</strong>, <strong>Unit</strong>, <strong>D/N Date</strong>, <strong>Nama Group</strong>, <strong>Nama Charge</strong>, <strong>D/N Number</strong>, <strong>No. Vat</strong>, dan <strong>Outstanding</strong>). Data dikelompokkan otomatis berdasarkan Nama PT dan Unit.
-          </div>
-
-          <form id="excelDataForm" onsubmit="saveExcelRow(event)">
-            <div class="grid-cols">
-              <div>
-                <label for="exPt">Nama PT *</label>
-                <input type="text" id="exPt" list="ptSuggestions" placeholder="Contoh: ANUGERAH PERTIWI INDOTAMA, PT." required />
-                <datalist id="ptSuggestions"></datalist>
-              </div>
-              <div>
-                <label for="exUnit">Unit *</label>
-                <input type="text" id="exUnit" list="unitSuggestions" placeholder="Contoh: L36-A" required />
-                <datalist id="unitSuggestions"></datalist>
-              </div>
-              <div>
-                <label for="exDnDate">D/N Date *</label>
-                <input type="date" id="exDnDate" required />
-              </div>
-              <div>
-                <label for="exGroup">Nama Group *</label>
-                <input type="text" id="exGroup" list="groupSuggestions" placeholder="Contoh: OPERASIONAL / UTILITY" required />
-                <datalist id="groupSuggestions">
-                  <option value="DEPOSIT (Deposit Fit Out)"></option>
-                  <option value="OPERASIONAL"></option>
-                  <option value="SINKING FUND"></option>
-                  <option value="UTILITY"></option>
-                </datalist>
-              </div>
-              <div>
-                <label for="exCharge">Nama Charge *</label>
-                <input type="text" id="exCharge" list="chargeSuggestions" placeholder="Contoh: Biaya Pengelolaan (Service Charge)" required />
-                <datalist id="chargeSuggestions">
-                  <option value="SECURITY DEPOSIT"></option>
-                  <option value="Biaya Pengelolaan (Service Charge)"></option>
-                  <option value="Dana Cadangan (Sinking Fund)"></option>
-                  <option value="Tagihan Listrik Non Final"></option>
-                </datalist>
-              </div>
-              <div>
-                <label for="exDnNumber">D/N Number *</label>
-                <input type="text" id="exDnNumber" placeholder="Contoh: 000062/CTW/SC/03/2016" required />
-              </div>
-              <div>
-                <label for="exVat">No. Vat</label>
-                <input type="text" id="exVat" placeholder="Contoh: 010.030-16.97878317" />
-              </div>
-              <div>
-                <label for="exOutstanding">Outstanding (Rp) *</label>
-                <input type="number" id="exOutstanding" step="0.01" min="0" placeholder="Contoh: 47427000" required />
-              </div>
-            </div>
-
-            <div style="display:flex; gap:8px; flex-wrap:wrap; justify-content:space-between; align-items:center;">
-              <div>
-                <label for="excelImportInput" style="display:inline-block; margin-right:6px;">Import CSV / Excel (.csv):</label>
-                <input type="file" id="excelImportInput" accept=".csv" style="width:auto; display:inline-block; padding:5px;" onchange="importExcelCsv(event)" />
-              </div>
-              <div style="display:flex; gap:8px;">
-                <button type="button" class="btn" onclick="resetExcelForm()">Bersihkan</button>
-                <button type="submit" class="btn btn-primary">Simpan Data</button>
-              </div>
-            </div>
-          </form>
-
-          <div class="grid-cols" style="margin-top:14px;">
-            <div>
-              <label for="filterPtSelect">Filter Nama PT</label>
-              <select id="filterPtSelect" onchange="renderExcelGroupedTable()">
-                <option value="">Semua Nama PT</option>
-              </select>
-            </div>
-            <div>
-              <label for="filterUnitSelect">Filter Unit</label>
-              <select id="filterUnitSelect" onchange="renderExcelGroupedTable()">
-                <option value="">Semua Unit</option>
-              </select>
-            </div>
-            <div>
-              <label for="filterExcelSearch">Cari D/N Number / No. Vat / Group / Charge</label>
-              <input type="text" id="filterExcelSearch" placeholder="Ketik kata kunci..." oninput="renderExcelGroupedTable()" />
-            </div>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Nama PT</th>
-                  <th>Unit</th>
-                  <th>D/N Date</th>
-                  <th>Nama Group</th>
-                  <th>Nama Charge</th>
-                  <th>D/N Number</th>
-                  <th>No. Vat</th>
-                  <th class="num-right">Outstanding</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="excelGroupedBody"></tbody>
-            </table>
-          </div>
-        </div>
-
         <div class="panel">
           <div class="panel-title">Pencarian File Sesuai Tahun &amp; Lihat File</div>
           <div class="panel-desc">Klik tahun atau gunakan kolom pencarian untuk menyaring file dan membukanya langsung.</div>
@@ -689,7 +558,7 @@
           <div class="panel-desc" id="backupSummary">Memeriksa data tersimpan...</div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
-            <button type="button" class="btn btn-primary" onclick="exportFullBackup()">Unduh Backup Lengkap (.json + File &amp; Data PT)</button>
+            <button type="button" class="btn btn-primary" onclick="exportFullBackup()">Unduh Backup Lengkap (.json + File)</button>
             <button type="button" class="btn btn-ok" onclick="exportCsvBom()">Unduh Rekap CSV (Excel UTF-8 BOM)</button>
             <button type="button" class="btn" onclick="exportJsonMetadata()">Unduh Metadata JSON</button>
           </div>
@@ -701,7 +570,7 @@
             </div>
           </div>
           <div class="muted">
-            Backup lengkap menyimpan seluruh metadata beserta isi file dan data tagihan per PT/Unit agar bisa dipulihkan kembali.
+            Backup lengkap menyimpan seluruh metadata beserta isi file agar bisa dipulihkan kembali ke browser ini atau browser lain.
           </div>
         </div>
       </section>
@@ -725,7 +594,7 @@
 
           <div class="danger-zone">
             <div class="panel-title" style="font-size:15px;">Pembersihan Penyimpanan</div>
-            <div class="panel-desc" id="setupStorageInfo">Hapus seluruh file dokumen dan data tagihan yang tersimpan di browser ini.</div>
+            <div class="panel-desc" id="setupStorageInfo">Hapus seluruh file dokumen yang tersimpan di browser ini.</div>
             <button type="button" class="btn btn-danger" onclick="wipeAllFiles()">Hapus Semua</button>
           </div>
         </div>
@@ -740,7 +609,6 @@
   <script>
     const DB_NAME = "PenyimpananFileMenuUtama_v1";
     const STORE_NAME = "files";
-    const EXCEL_STORE_NAME = "excel_items";
     const THEME_KEY = "menu_utama_theme_v1";
     const CFG_KEY = "menu_utama_cfg_v1";
     const YEARS = [
@@ -766,21 +634,16 @@
 
     let db;
     let records = [];
-    let excelRows = [];
     let currentUrl = null;
 
     function initDb() {
       return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 2);
+        const req = indexedDB.open(DB_NAME, 1);
         req.onupgradeneeded = (e) => {
           const d = e.target.result;
           if (!d.objectStoreNames.contains(STORE_NAME)) {
             const store = d.createObjectStore(STORE_NAME, { keyPath: "id" });
             store.createIndex("year", "year", { unique: false });
-          }
-          if (!d.objectStoreNames.contains(EXCEL_STORE_NAME)) {
-            const exStore = d.createObjectStore(EXCEL_STORE_NAME, { keyPath: "id" });
-            exStore.createIndex("ptUnit", ["ptName", "unit"], { unique: false });
           }
         };
         req.onsuccess = (e) => resolve(e.target.result);
@@ -788,37 +651,37 @@
       });
     }
 
-    function fetchAllFromStore(storeName) {
+    function fetchAllRecords() {
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, "readonly");
-        const req = tx.objectStore(storeName).getAll();
+        const tx = db.transaction(STORE_NAME, "readonly");
+        const req = tx.objectStore(STORE_NAME).getAll();
         req.onsuccess = () => resolve(req.result || []);
         req.onerror = (e) => reject(e.target.error);
       });
     }
 
-    function putToStore(storeName, rec) {
+    function putRecord(rec) {
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, "readwrite");
-        const req = tx.objectStore(storeName).put(rec);
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const req = tx.objectStore(STORE_NAME).put(rec);
         req.onsuccess = () => resolve();
         req.onerror = (e) => reject(e.target.error);
       });
     }
 
-    function deleteFromStore(storeName, id) {
+    function deleteRecord(id) {
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, "readwrite");
-        const req = tx.objectStore(storeName).delete(id);
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const req = tx.objectStore(STORE_NAME).delete(id);
         req.onsuccess = () => resolve();
         req.onerror = (e) => reject(e.target.error);
       });
     }
 
-    function clearStore(storeName) {
+    function clearStore() {
       return new Promise((resolve, reject) => {
-        const tx = db.transaction(storeName, "readwrite");
-        const req = tx.objectStore(storeName).clear();
+        const tx = db.transaction(STORE_NAME, "readwrite");
+        const req = tx.objectStore(STORE_NAME).clear();
         req.onsuccess = () => resolve();
         req.onerror = (e) => reject(e.target.error);
       });
@@ -841,267 +704,6 @@
 
       docYear.value = "2026";
       document.getElementById("docDate").value = todayIso();
-      document.getElementById("exDnDate").value = todayIso();
-    }
-
-    function resetExcelForm() {
-      document.getElementById("excelDataForm").reset();
-      document.getElementById("exDnDate").value = todayIso();
-    }
-
-    function normalizeDateStr(raw) {
-      const s = String(raw || "").trim();
-      const dmy = s.match(/^(\d{1,2})[\/\-](\d{1,2})[\/\-](\d{4})$/);
-      if (dmy) {
-        return `${dmy[3]}-${dmy[2].padStart(2, "0")}-${dmy[1].padStart(2, "0")}`;
-      }
-      if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s;
-      return todayIso();
-    }
-
-    function formatIdr(val) {
-      const num = Number(val) || 0;
-      return "Rp " + num.toLocaleString("id-ID", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
-    }
-
-    async function saveExcelRow(e) {
-      e.preventDefault();
-      const ptName = document.getElementById("exPt").value.trim().toUpperCase();
-      const unit = document.getElementById("exUnit").value.trim().toUpperCase();
-      const dnDate = normalizeDateStr(document.getElementById("exDnDate").value);
-      const groupName = document.getElementById("exGroup").value.trim();
-      const chargeName = document.getElementById("exCharge").value.trim();
-      const dnNumber = normalizeSlashCode(document.getElementById("exDnNumber").value);
-      const vatNumber = document.getElementById("exVat").value.trim();
-      const outstanding = parseFloat(document.getElementById("exOutstanding").value) || 0;
-
-      if (!ptName || !unit || !groupName || !chargeName || !dnNumber) {
-        updateBar("Lengkapi Nama PT, Unit, Nama Group, Nama Charge, dan D/N Number.");
-        return;
-      }
-
-      const row = {
-        id: "ex_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        ptName,
-        unit,
-        dnDate,
-        groupName,
-        chargeName,
-        dnNumber,
-        vatNumber: vatNumber || "-",
-        outstanding
-      };
-
-      await putToStore(EXCEL_STORE_NAME, row);
-      excelRows = await fetchAllFromStore(EXCEL_STORE_NAME);
-      resetExcelForm();
-      refreshExcelFiltersAndSuggestions();
-      renderExcelGroupedTable();
-      renderSetupInfo();
-      updateBar(`Data ${row.dnNumber} (${row.ptName} — ${row.unit}) tersimpan.`);
-    }
-
-    async function removeExcelRow(id) {
-      if (!confirm("Hapus baris data tagihan ini?")) return;
-      await deleteFromStore(EXCEL_STORE_NAME, id);
-      excelRows = await fetchAllFromStore(EXCEL_STORE_NAME);
-      refreshExcelFiltersAndSuggestions();
-      renderExcelGroupedTable();
-      renderSetupInfo();
-      updateBar("Baris data tagihan dihapus.");
-    }
-
-    function splitCsvLine(line) {
-      const out = [];
-      let cur = "";
-      let inQuotes = false;
-      for (let i = 0; i < line.length; i++) {
-        const ch = line[i];
-        if (ch === '"') {
-          if (inQuotes && line[i + 1] === '"') {
-            cur += '"';
-            i++;
-          } else {
-            inQuotes = !inQuotes;
-          }
-        } else if ((ch === "," || ch === ";") && !inQuotes) {
-          out.push(cur.trim());
-          cur = "";
-        } else {
-          cur += ch;
-        }
-      }
-      out.push(cur.trim());
-      return out;
-    }
-
-    async function importExcelCsv(e) {
-      const file = e.target.files && e.target.files[0];
-      if (!file) return;
-      try {
-        const text = (await file.text()).replace(/^\uFEFF/, "");
-        const lines = text.split(/\r?\n/).filter(l => l.trim().length > 0);
-        if (lines.length < 2) {
-          updateBar("File CSV kosong atau tidak memiliki baris data.");
-          return;
-        }
-
-        const headers = splitCsvLine(lines[0]).map(h => h.toLowerCase().replace(/[^a-z0-9]/g, ""));
-        const findIdx = (keys) => headers.findIndex(h => keys.some(k => h.includes(k)));
-
-        const idxPt = findIdx(["clientname", "namapt", "pt"]);
-        const idxUnit = findIdx(["unit"]);
-        const idxDate = findIdx(["dndate", "date", "tanggal"]);
-        const idxGroup = findIdx(["namagroup", "group"]);
-        const idxCharge = findIdx(["namacharge", "charge"]);
-        const idxDn = findIdx(["dnnumber", "dn", "nomor", "ref"]);
-        const idxVat = findIdx(["novat", "vat", "npwp"]);
-        const idxOut = findIdx(["outstanding", "amount", "nilai", "saldo"]);
-
-        let imported = 0;
-        for (let i = 1; i < lines.length; i++) {
-          const cols = splitCsvLine(lines[i]);
-          const ptName = ((idxPt >= 0 ? cols[idxPt] : cols[1]) || "").toUpperCase();
-          const unit = ((idxUnit >= 0 ? cols[idxUnit] : cols[2]) || "").toUpperCase();
-          const dnDate = normalizeDateStr((idxDate >= 0 ? cols[idxDate] : cols[4]) || todayIso());
-          const groupName = (idxGroup >= 0 ? cols[idxGroup] : cols[5]) || "";
-          const chargeName = (idxCharge >= 0 ? cols[idxCharge] : cols[6]) || "";
-          const dnNumber = normalizeSlashCode((idxDn >= 0 ? cols[idxDn] : cols[7]) || "");
-          const vatNumber = ((idxVat >= 0 ? cols[idxVat] : cols[8]) || "-").trim() || "-";
-          const rawOut = ((idxOut >= 0 ? cols[idxOut] : cols[cols.length - 1]) || "0").replace(/[^0-9.\-]/g, "");
-          const outstanding = parseFloat(rawOut) || 0;
-
-          if (!ptName || !unit || !dnNumber) continue;
-
-          await putToStore(EXCEL_STORE_NAME, {
-            id: "ex_" + Date.now() + "_" + i + "_" + Math.random().toString(36).slice(2, 5),
-            ptName,
-            unit,
-            dnDate,
-            groupName: groupName || "Lainnya",
-            chargeName: chargeName || "-",
-            dnNumber,
-            vatNumber,
-            outstanding
-          });
-          imported++;
-        }
-
-        excelRows = await fetchAllFromStore(EXCEL_STORE_NAME);
-        refreshExcelFiltersAndSuggestions();
-        renderExcelGroupedTable();
-        renderSetupInfo();
-        e.target.value = "";
-        updateBar(`Berhasil mengimpor ${imported} baris data tagihan ke kelompok PT & Unit.`);
-      } catch (_) {
-        updateBar("Gagal mengimpor file CSV.");
-      }
-    }
-
-    function refreshExcelFiltersAndSuggestions() {
-      const ptSel = document.getElementById("filterPtSelect");
-      const unitSel = document.getElementById("filterUnitSelect");
-      const prevPt = ptSel.value;
-      const prevUnit = unitSel.value;
-
-      const pts = [...new Set(excelRows.map(r => r.ptName).filter(Boolean))].sort();
-      const units = [...new Set(excelRows.map(r => r.unit).filter(Boolean))].sort();
-
-      ptSel.innerHTML = `<option value="">Semua Nama PT</option>` + pts.map(p => `<option value="${esc(p)}">${esc(p)}</option>`).join("");
-      unitSel.innerHTML = `<option value="">Semua Unit</option>` + units.map(u => `<option value="${esc(u)}">${esc(u)}</option>`).join("");
-
-      if (pts.includes(prevPt)) ptSel.value = prevPt;
-      if (units.includes(prevUnit)) unitSel.value = prevUnit;
-
-      document.getElementById("ptSuggestions").innerHTML = pts.map(p => `<option value="${esc(p)}"></option>`).join("");
-      document.getElementById("unitSuggestions").innerHTML = units.map(u => `<option value="${esc(u)}"></option>`).join("");
-    }
-
-    function renderExcelGroupedTable() {
-      const ptFilter = document.getElementById("filterPtSelect").value;
-      const unitFilter = document.getElementById("filterUnitSelect").value;
-      const kw = (document.getElementById("filterExcelSearch").value || "").toLowerCase().trim();
-
-      const filtered = excelRows.filter(r => {
-        if (ptFilter && r.ptName !== ptFilter) return false;
-        if (unitFilter && r.unit !== unitFilter) return false;
-        if (kw) {
-          const hay = `${r.ptName} ${r.unit} ${r.dnDate} ${r.groupName} ${r.chargeName} ${r.dnNumber} ${r.vatNumber}`.toLowerCase();
-          if (!hay.includes(kw)) return false;
-        }
-        return true;
-      });
-
-      const tbody = document.getElementById("excelGroupedBody");
-      if (!filtered.length) {
-        tbody.innerHTML = `<tr><td colspan="9" style="text-align:center; color:var(--muted); padding:20px;">Belum ada data tagihan sesuai kelompok/filter.</td></tr>`;
-        return;
-      }
-
-      const groups = new Map();
-      for (const r of filtered) {
-        const key = `${r.ptName}|||${r.unit}`;
-        if (!groups.has(key)) {
-          groups.set(key, { ptName: r.ptName, unit: r.unit, rows: [], subtotal: 0 });
-        }
-        const g = groups.get(key);
-        g.rows.push(r);
-        g.subtotal += Number(r.outstanding) || 0;
-      }
-
-      const sortedGroups = [...groups.values()].sort((a, b) =>
-        a.ptName.localeCompare(b.ptName) || a.unit.localeCompare(b.unit)
-      );
-
-      let html = "";
-      let grandTotal = 0;
-
-      for (const g of sortedGroups) {
-        g.rows.sort((a, b) => (a.dnDate || "").localeCompare(b.dnDate || "") || (a.dnNumber || "").localeCompare(b.dnNumber || ""));
-        grandTotal += g.subtotal;
-
-        html += `
-          <tr class="group-row">
-            <td colspan="9">Kelompok: ${esc(g.ptName)} — Unit: ${esc(g.unit)} (${g.rows.length} item)</td>
-          </tr>
-        `;
-
-        for (const r of g.rows) {
-          html += `
-            <tr>
-              <td>${esc(r.ptName)}</td>
-              <td><span class="badge">${esc(r.unit)}</span></td>
-              <td>${esc(r.dnDate)}</td>
-              <td>${esc(r.groupName)}</td>
-              <td>${esc(r.chargeName)}</td>
-              <td><strong>${esc(r.dnNumber)}</strong></td>
-              <td>${esc(r.vatNumber || "-")}</td>
-              <td class="num-right">${formatIdr(r.outstanding)}</td>
-              <td style="white-space:nowrap;">
-                <button type="button" class="btn btn-danger" onclick="removeExcelRow('${r.id}')">Hapus</button>
-              </td>
-            </tr>
-          `;
-        }
-
-        html += `
-          <tr class="subtotal-row">
-            <td colspan="7" style="text-align:right;">Subtotal Outstanding (${esc(g.ptName)} • ${esc(g.unit)}):</td>
-            <td class="num-right">${formatIdr(g.subtotal)}</td>
-            <td></td>
-          </tr>
-        `;
-      }
-
-      html += `
-        <tr class="grandtotal-row">
-          <td colspan="7" style="text-align:right;">TOTAL OUTSTANDING:</td>
-          <td class="num-right">${formatIdr(grandTotal)}</td>
-          <td></td>
-        </tr>
-      `;
-
-      tbody.innerHTML = html;
     }
 
     async function readPdfText(file) {
@@ -1319,8 +921,8 @@
         blob: file
       };
 
-      await putToStore(STORE_NAME, rec);
-      records = await fetchAllFromStore(STORE_NAME);
+      await putRecord(rec);
+      records = await fetchAllRecords();
       resetFormFields();
       renderDocsTable();
       renderSetupInfo();
@@ -1424,8 +1026,8 @@
 
     async function removeStoredFile(id) {
       if (!confirm("Hapus file ini dari penyimpanan?")) return;
-      await deleteFromStore(STORE_NAME, id);
-      records = await fetchAllFromStore(STORE_NAME);
+      await deleteRecord(id);
+      records = await fetchAllRecords();
       renderDocsTable();
       renderSetupInfo();
       updateBar("File dihapus.");
@@ -1453,29 +1055,25 @@
       const totalBytes = records.reduce((s, r) => s + (r.fileSize || 0), 0);
       const mb = (totalBytes / (1024 * 1024)).toFixed(2);
       document.getElementById("backupSummary").textContent =
-        `Siap backup ${records.length} file (${mb} MB) dan ${excelRows.length} baris data tagihan PT/Unit.`;
+        `Siap backup ${records.length} file (${mb} MB) beserta metadata arsip.`;
     }
 
     function renderSetupInfo() {
       const totalBytes = records.reduce((s, r) => s + (r.fileSize || 0), 0);
       const mb = (totalBytes / (1024 * 1024)).toFixed(2);
       document.getElementById("setupStorageInfo").textContent =
-        `Saat ini tersimpan ${records.length} file (${mb} MB) dan ${excelRows.length} baris data tagihan. Klik Hapus Semua untuk mengosongkan penyimpanan.`;
+        `Saat ini tersimpan ${records.length} file (${mb} MB). Klik Hapus Semua untuk mengosongkan penyimpanan.`;
     }
 
     async function wipeAllFiles() {
-      if (!confirm("Hapus semua file dan data tagihan yang tersimpan? Tindakan ini tidak dapat dibatalkan.")) return;
-      await clearStore(STORE_NAME);
-      await clearStore(EXCEL_STORE_NAME);
+      if (!confirm("Hapus semua file yang tersimpan? Tindakan ini tidak dapat dibatalkan.")) return;
+      await clearStore();
       records = [];
-      excelRows = [];
       closeViewerBox();
       renderDocsTable();
-      refreshExcelFiltersAndSuggestions();
-      renderExcelGroupedTable();
       renderBackup();
       renderSetupInfo();
-      updateBar("Semua file dan data tagihan berhasil dihapus.");
+      updateBar("Semua file berhasil dihapus.");
     }
 
     function blobToDataUrl(blob) {
@@ -1494,8 +1092,8 @@
     }
 
     async function exportFullBackup() {
-      if (!records.length && !excelRows.length) {
-        updateBar("Belum ada file atau data tagihan untuk di-backup.");
+      if (!records.length) {
+        updateBar("Belum ada file untuk di-backup.");
         return;
       }
       updateBar("Menyiapkan paket backup lengkap...");
@@ -1506,19 +1104,17 @@
         items.push({ ...meta, dataUrl });
       }
       const payload = {
-        app: "PenyimpananFileMenuUtama_v2",
+        app: "PenyimpananFileMenuUtama_v1",
         exportedAt: new Date().toISOString(),
         totalFiles: items.length,
-        totalExcelRows: excelRows.length,
-        items,
-        excelRows
+        items
       };
       triggerDownload(
         `backup_arsip_dokumen_${todayIso()}.json`,
         JSON.stringify(payload, null, 2),
         "application/json"
       );
-      updateBar(`Backup lengkap (${items.length} file, ${excelRows.length} baris tagihan) berhasil diunduh.`);
+      updateBar(`Backup lengkap (${items.length} file) berhasil diunduh.`);
     }
 
     async function restoreBackupFile(e) {
@@ -1528,7 +1124,10 @@
         const text = await file.text();
         const parsed = JSON.parse(text);
         const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : []);
-        const exList = Array.isArray(parsed.excelRows) ? parsed.excelRows : [];
+        if (!list.length) {
+          updateBar("File backup tidak berisi data dokumen yang valid.");
+          return;
+        }
 
         let restoredCount = 0;
         for (const item of list) {
@@ -1549,60 +1148,38 @@
             fileSize: typeof item.fileSize === "number" ? item.fileSize : blob.size,
             blob
           };
-          await putToStore(STORE_NAME, rec);
+          await putRecord(rec);
           restoredCount++;
         }
 
-        let restoredExcel = 0;
-        for (const ex of exList) {
-          if (!ex.ptName || !ex.unit || !ex.dnNumber) continue;
-          await putToStore(EXCEL_STORE_NAME, {
-            id: ex.id || ("ex_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
-            ptName: String(ex.ptName).toUpperCase(),
-            unit: String(ex.unit).toUpperCase(),
-            dnDate: normalizeDateStr(ex.dnDate || todayIso()),
-            groupName: ex.groupName || "-",
-            chargeName: ex.chargeName || "-",
-            dnNumber: normalizeSlashCode(ex.dnNumber),
-            vatNumber: ex.vatNumber || "-",
-            outstanding: Number(ex.outstanding) || 0
-          });
-          restoredExcel++;
-        }
-
-        records = await fetchAllFromStore(STORE_NAME);
-        excelRows = await fetchAllFromStore(EXCEL_STORE_NAME);
+        records = await fetchAllRecords();
         renderDocsTable();
-        refreshExcelFiltersAndSuggestions();
-        renderExcelGroupedTable();
         renderBackup();
         renderSetupInfo();
         e.target.value = "";
-        updateBar(`Berhasil memulihkan ${restoredCount} file dan ${restoredExcel} baris tagihan dari backup.`);
+        updateBar(`Berhasil memulihkan ${restoredCount} file dari backup.`);
       } catch (_) {
         updateBar("Gagal membaca file backup JSON.");
       }
     }
 
     function exportCsvBom() {
-      const headers = ["Nama_PT", "Unit", "DN_Date", "Nama_Group", "Nama_Charge", "DN_Number", "No_Vat", "Outstanding"];
-      const rows = excelRows.map(r => [
-        csvCell(r.ptName),
-        csvCell(r.unit),
-        csvCell(r.dnDate),
-        csvCell(r.groupName),
-        csvCell(r.chargeName),
-        csvCell(r.dnNumber),
-        csvCell(r.vatNumber),
-        Number(r.outstanding) || 0
+      const headers = ["Tahun", "Tanggal", "No_Ref", "Kategori", "Nama_File", "Keterangan"];
+      const rows = records.map(r => [
+        r.year,
+        r.date,
+        csvCell(r.docNumber),
+        csvCell(r.category),
+        csvCell(r.fileName),
+        csvCell(r.notes)
       ]);
       const csv = "\uFEFF" + [headers.join(","), ...rows.map(row => row.join(","))].join("\r\n");
-      triggerDownload("rekap_tagihan_pt_unit.csv", csv, "text/csv;charset=utf-8;");
+      triggerDownload("arsip_dokumen_per_tahun.csv", csv, "text/csv;charset=utf-8;");
     }
 
     function exportJsonMetadata() {
       const metaOnly = records.map(({ blob, ...rest }) => rest);
-      triggerDownload("arsip_dokumen_metadata.json", JSON.stringify({ files: metaOnly, excelRows }, null, 2), "application/json");
+      triggerDownload("arsip_dokumen_metadata.json", JSON.stringify(metaOnly, null, 2), "application/json");
     }
 
     function csvCell(v) {
@@ -1655,7 +1232,7 @@
 
     function exitSession() {
       closeViewerBox();
-      updateBar("Sesi ditutup. Seluruh file dan data tagihan tetap aman tersimpan di browser.");
+      updateBar("Sesi ditutup. Seluruh file tetap aman tersimpan di browser.");
     }
 
     function selectTab(name) {
@@ -1707,13 +1284,10 @@
       loadConfig();
       document.getElementById("fileInput").addEventListener("change", handleFileSelected);
       db = await initDb();
-      records = await fetchAllFromStore(STORE_NAME);
-      excelRows = await fetchAllFromStore(EXCEL_STORE_NAME);
+      records = await fetchAllRecords();
       renderDocsTable();
-      refreshExcelFiltersAndSuggestions();
-      renderExcelGroupedTable();
       renderSetupInfo();
-      updateBar(`Siap • ${records.length} file & ${excelRows.length} baris tagihan tersimpan.`);
+      updateBar(`Siap • ${records.length} file tersimpan • No. Ref otomatis terisi saat pilih file.`);
     })();
   </script>
 </body>
