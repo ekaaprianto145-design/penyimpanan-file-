@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>MENU UTAMA — Penyimpanan & Pencarian File per Tahun</title>
+  <title>MENU UTAMA — Penyimpanan &amp; Pencarian File per Tahun</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script>
   <script>
@@ -16,8 +16,8 @@
     :root {
       --bg-a: #0a2826;
       --bg-b: #123b38;
-      --panel: rgba(12, 42, 40, 0.86);
-      --panel-2: rgba(18, 56, 53, 0.82);
+      --panel: rgba(12, 42, 40, 0.88);
+      --panel-2: rgba(18, 56, 53, 0.84);
       --border: rgba(134, 239, 172, 0.22);
       --text: #ecfdf5;
       --muted: #99c2b6;
@@ -30,8 +30,8 @@
     body[data-theme="dark"] {
       --bg-a: #0c1219;
       --bg-b: #162230;
-      --panel: rgba(17, 26, 37, 0.88);
-      --panel-2: rgba(24, 37, 52, 0.84);
+      --panel: rgba(17, 26, 37, 0.9);
+      --panel-2: rgba(24, 37, 52, 0.86);
       --border: rgba(148, 163, 184, 0.24);
       --text: #f8fafc;
       --muted: #94a3b8;
@@ -42,8 +42,8 @@
     body[data-theme="pink"] {
       --bg-a: #381226;
       --bg-b: #571c3b;
-      --panel: rgba(63, 20, 43, 0.88);
-      --panel-2: rgba(84, 28, 57, 0.84);
+      --panel: rgba(63, 20, 43, 0.9);
+      --panel-2: rgba(84, 28, 57, 0.86);
       --border: rgba(244, 114, 182, 0.28);
       --text: #fdf2f8;
       --muted: #f5b8d8;
@@ -58,7 +58,7 @@
       color: var(--text);
       min-height: 100vh;
       background:
-        radial-gradient(circle at 78% 36%, rgba(20, 184, 166, 0.22), transparent 45%),
+        radial-gradient(circle at 78% 36%, rgba(20, 184, 166, 0.2), transparent 45%),
         linear-gradient(135deg, var(--bg-a), var(--bg-b));
       display: flex;
       flex-direction: column;
@@ -71,7 +71,7 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 18px;
-      background: rgba(7, 24, 23, 0.78);
+      background: rgba(7, 24, 23, 0.82);
       border-bottom: 1px solid var(--border);
     }
 
@@ -129,7 +129,7 @@
     }
 
     .sidebar {
-      background: rgba(7, 25, 24, 0.72);
+      background: rgba(7, 25, 24, 0.76);
       border-right: 1px solid var(--border);
       padding: 16px 12px;
       display: flex;
@@ -144,7 +144,7 @@
       letter-spacing: 0.5px;
       padding: 0 6px 10px;
       border-bottom: 1px solid var(--border);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
 
     .menu-sub {
@@ -244,7 +244,7 @@
       padding: 8px 10px;
       border-radius: 6px;
       border: 1px solid var(--border);
-      background: rgba(6, 20, 19, 0.8);
+      background: rgba(6, 20, 19, 0.82);
       color: var(--text);
       font-size: 13px;
     }
@@ -267,6 +267,7 @@
     }
 
     .btn-primary { background: var(--accent); border-color: #99f6e4; color: #fff; }
+    .btn-primary:hover { background: var(--accent-hover); }
     .btn-ok { background: var(--ok); border-color: #6ee7b7; color: #fff; }
     .btn-danger { background: var(--danger); border-color: #fda4af; color: #fff; }
 
@@ -400,12 +401,12 @@
     <aside class="sidebar">
       <div>
         <div class="menu-heading">MENU UTAMA</div>
-        <div class="menu-sub" id="sidebarMeta">Arsip Dokumen • Tahun 2016–2026</div>
+        <div class="menu-sub" id="sidebarMeta">Arsip Dokumen • Tahun 2016–2030</div>
         <div class="nav-list">
           <button type="button" class="nav-item active" data-tab="jurnal" onclick="selectTab('jurnal')">1. Jurnal</button>
           <button type="button" class="nav-item" data-tab="tabrek" onclick="selectTab('tabrek')">2. Tabrek</button>
           <button type="button" class="nav-item" data-tab="posting" onclick="selectTab('posting')">3. Posting</button>
-          <button type="button" class="nav-item" data-tab="report" onclick="selectTab('report')">4. Repotr</button>
+          <button type="button" class="nav-item" data-tab="report" onclick="selectTab('report')">4. Report</button>
           <button type="button" class="nav-item" data-tab="utility" onclick="selectTab('utility')">5. Utility</button>
           <button type="button" class="nav-item" data-tab="setup" onclick="selectTab('setup')">6. Setup</button>
         </div>
@@ -422,28 +423,30 @@
       <section id="tab-jurnal" class="tab-view">
         <div class="panel">
           <div class="panel-title">1. Penyimpanan File Dokumen (Otomatis No. Ref / No. Dokumen)</div>
-          <div class="panel-desc">Pilih file PDF (teks maupun hasil scan) atau gambar—No. Ref (seperti <code>641/LO/CT/RMD/BM/XII/2026</code>), Tahun, dan Tanggal akan terdeteksi otomatis dari isi dokumen.</div>
+          <div class="panel-desc">
+            Pilih file PDF (teks maupun hasil scan) atau gambar—No. Ref (seperti <code>641/LO/CT/RMD/BM/XII/2026</code> atau <code>001758/CTW/UTL/12/2026</code>), Tahun, dan Tanggal akan terdeteksi otomatis dari isi dokumen.
+          </div>
 
           <form id="docUploadForm" onsubmit="saveFileRecord(event)">
             <div class="grid-cols">
               <div>
-                <label>Pilih File (PDF / Gambar) *</label>
+                <label for="fileInput">Pilih File (PDF / Gambar) *</label>
                 <input type="file" id="fileInput" accept=".pdf,.png,.jpg,.jpeg,.webp" required />
               </div>
               <div>
-                <label>No. Ref / No. Dokumen (Otomatis)</label>
+                <label for="docNumber">No. Ref / No. Dokumen (Otomatis)</label>
                 <input type="text" id="docNumber" placeholder="Contoh: 641/LO/CT/RMD/BM/XII/2026" required />
               </div>
               <div>
-                <label>Tahun (Otomatis)</label>
+                <label for="docYear">Tahun (Otomatis)</label>
                 <select id="docYear" required></select>
               </div>
               <div>
-                <label>Tanggal (Otomatis)</label>
+                <label for="docDate">Tanggal (Otomatis)</label>
                 <input type="date" id="docDate" required />
               </div>
               <div>
-                <label>Kategori</label>
+                <label for="docCategory">Kategori</label>
                 <select id="docCategory">
                   <option value="Surat Reminder">Surat Reminder</option>
                   <option value="Invoice">Invoice</option>
@@ -456,13 +459,13 @@
 
             <div class="grid-cols">
               <div style="grid-column: 1 / -1;">
-                <label>Keterangan / Catatan</label>
+                <label for="docNotes">Keterangan / Catatan</label>
                 <textarea id="docNotes" placeholder="Keterangan dokumen..."></textarea>
               </div>
             </div>
 
             <div style="display:flex; gap:8px; justify-content:flex-end;">
-              <button type="reset" class="btn" onclick="resetAutoStatus()">Bersihkan</button>
+              <button type="button" class="btn" onclick="resetFormFields()">Bersihkan</button>
               <button type="submit" class="btn btn-primary">Simpan File</button>
             </div>
           </form>
@@ -477,14 +480,14 @@
 
           <div class="grid-cols">
             <div>
-              <label>Filter Tahun</label>
+              <label for="filterYearSelect">Filter Tahun</label>
               <select id="filterYearSelect" onchange="syncYearFilter()">
                 <option value="">Semua Tahun</option>
               </select>
             </div>
             <div>
-              <label>Cari No. Ref / No. Dokumen / Nama File</label>
-              <input type="text" id="filterTextInput" placeholder="Ketik 641/LO/CT/RMD/BM/XII/2026 atau kata kunci..." oninput="renderDocsTable()" />
+              <label for="filterTextInput">Cari No. Ref / No. Dokumen / Nama File</label>
+              <input type="text" id="filterTextInput" placeholder="Ketik nomor dokumen atau kata kunci..." oninput="renderDocsTable()" />
             </div>
             <div style="display:flex; align-items:flex-end;">
               <button type="button" class="btn" style="width:100%; justify-content:center;" onclick="clearSearch()">Reset Filter</button>
@@ -548,7 +551,7 @@
       <section id="tab-posting" class="tab-view hidden">
         <div class="panel">
           <div class="panel-title">3. Posting Dokumen</div>
-          <div class="panel-desc">Tandai dokumen yang sudah diperiksa/diposting.</div>
+          <div class="panel-desc">Tandai dokumen yang sudah diperiksa atau diposting.</div>
           <div class="table-wrap">
             <table>
               <thead>
@@ -569,7 +572,7 @@
       <!-- 4. REPORT -->
       <section id="tab-report" class="tab-view hidden">
         <div class="panel">
-          <div class="panel-title">4. Repotr / Ekspor Daftar File</div>
+          <div class="panel-title">4. Report / Ekspor Daftar File</div>
           <div class="panel-desc">Unduh daftar metadata arsip dalam format CSV (UTF-8 BOM untuk Excel) atau JSON.</div>
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
             <button type="button" class="btn btn-primary" onclick="exportCsvBom()">Export CSV (Excel UTF-8 BOM)</button>
@@ -594,11 +597,11 @@
           <div class="panel-desc">Atur tautan Google Sheet dan label identitas pada menu.</div>
           <div class="grid-cols">
             <div>
-              <label>Label Identitas Menu</label>
-              <input type="text" id="cfgLabel" value="Arsip Dokumen • Tahun 2016–2026" />
+              <label for="cfgLabel">Label Identitas Menu</label>
+              <input type="text" id="cfgLabel" value="Arsip Dokumen • Tahun 2016–2030" />
             </div>
             <div>
-              <label>URL Google Sheet</label>
+              <label for="cfgSheet">URL Google Sheet</label>
               <input type="url" id="cfgSheet" placeholder="https://docs.google.com/spreadsheets/d/..." />
             </div>
           </div>
@@ -617,7 +620,11 @@
     const STORE_NAME = "files";
     const THEME_KEY = "menu_utama_theme_v1";
     const CFG_KEY = "menu_utama_cfg_v1";
-    const YEARS = ["2026", "2025", "2024", "2023", "2022", "2021", "2020", "2019", "2018", "2017", "2016"];
+    const YEARS = [
+      "2030", "2029", "2028", "2027", "2026", "2025",
+      "2024", "2023", "2022", "2021", "2020", "2019",
+      "2018", "2017", "2016"
+    ];
 
     const ROMAN_MONTHS = {
       I: "01", II: "02", III: "03", IV: "04", V: "05", VI: "06",
@@ -629,12 +636,15 @@
       juli: "07", agustus: "08", september: "09", oktober: "10", november: "11", desember: "12"
     };
 
+    // Mendukung format slash multi-bagian (Ref maupun Invoice No.) serta kode surat/dokumen umum
     const REF_PATTERNS = [
-      /\b\d{1,6}\s*\/\s*[A-Z]{2,5}\s*\/\s*[A-Z]{2,5}\s*\/\s*[A-Z]{2,5}\s*\/\s*[A-Z]{2,5}\s*\/\s*(?:I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\s*\/\s*20(?:1[6-9]|2[0-6])\b/i,
-      /\b\d{1,6}\s*\/\s*[A-Z]{2,5}\s*\/\s*[A-Z]{2,5}\s*\/\s*[A-Z]{2,5}\s*\/\s*[A-Z]{2,5}\s*\/\s*\d{1,2}\s*\/\s*20(?:1[6-9]|2[0-6])\b/i,
+      /\b\d{1,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*(?:I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\s*\/\s*20(?:1[6-9]|2\d|30)\b/i,
+      /\b\d{1,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*(?:\d{1,2}|[A-Z]{2,6})\s*\/\s*20(?:1[6-9]|2\d|30)\b/i,
+      /\b\d{1,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*\d{1,2}\s*\/\s*20(?:1[6-9]|2\d|30)\b/i,
+      /\b(?:INVOICE\s*NO\.?|NO\.?\s*INVOICE|INV)[\s:.-]*([0-9A-Z]+(?:\s*\/\s*[0-9A-Z]+){2,7})\b/i,
       /\bRe[fct]?\s*\.?\s*[:\-]?\s*([0-9A-Z]+(?:\s*\/\s*[0-9A-Z]+){2,8})\b/i,
-      /\b[0-9A-Z]{1,7}\s*\/\s*[A-Z]{2,5}\s*\/\s*[A-Z]{2,5}\s*\/\s*[A-Z]{2,5}\s*(?:\/\s*[0-9A-Z]+){1,4}\b/i,
-      /\b(?:NO\.?\s*SURAT|NO\.?\s*DOK|INVOICE\s*NO\.?|INV)[\s:.-]*([A-Z0-9\/_-]{5,40})\b/i
+      /\b[0-9A-Z]{1,7}\s*\/\s*[A-Z]{2,6}\s*\/\s*[A-Z]{2,6}\s*\/\s*[A-Z]{2,6}(?:\s*\/\s*[0-9A-Z]+){1,4}\b/i,
+      /\b(?:NO\.?\s*SURAT|NO\.?\s*DOK)[\s:.-]*([A-Z0-9\/_-]{5,40})\b/i
     ];
 
     let db;
@@ -692,6 +702,10 @@
       });
     }
 
+    function todayIso() {
+      return new Date().toISOString().slice(0, 10);
+    }
+
     function setupYearDropdownsAndChips() {
       const docYear = document.getElementById("docYear");
       const filterYear = document.getElementById("filterYearSelect");
@@ -703,7 +717,8 @@
         `<button type="button" class="yr-chip active" data-yr="" onclick="pickYearChip('')">Semua Tahun</button>` +
         YEARS.map(y => `<button type="button" class="yr-chip" data-yr="${y}" onclick="pickYearChip('${y}')">${y}</button>`).join("");
 
-      document.getElementById("docDate").value = new Date().toISOString().slice(0, 10);
+      docYear.value = "2026";
+      document.getElementById("docDate").value = todayIso();
     }
 
     async function readPdfText(file) {
@@ -726,8 +741,8 @@
       const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
       const page = await pdf.getPage(1);
       const baseViewport = page.getViewport({ scale: 1.0 });
-      const targetScale = Math.min(1.4, 1400 / Math.max(baseViewport.width, 1));
-      const viewport = page.getViewport({ scale: Math.max(1.0, targetScale) });
+      const targetScale = Math.min(1.6, 1600 / Math.max(baseViewport.width, 1));
+      const viewport = page.getViewport({ scale: Math.max(1.2, targetScale) });
 
       const canvas = document.createElement("canvas");
       canvas.width = Math.round(viewport.width);
@@ -743,9 +758,10 @@
       }
       const result = await Tesseract.recognize(source, "eng", {
         logger: (m) => {
-          if (m.status === "recognizing text" && typeof m.progress === "number" && onStatus) {
+          if (!onStatus) return;
+          if (m.status === "recognizing text" && typeof m.progress === "number") {
             onStatus(`Membaca teks scan (OCR): ${Math.round(m.progress * 100)}%...`);
-          } else if (m.status && onStatus) {
+          } else if (m.status) {
             onStatus(`OCR: ${m.status}...`);
           }
         }
@@ -756,7 +772,7 @@
     function normalizeSlashCode(raw) {
       return String(raw || "")
         .replace(/\s*\/\s*/g, "/")
-        .replace(/^Re[fct]?\s*\.?\s*[:\-]?\s*/i, "")
+        .replace(/^(?:Re[fct]?|INVOICE\s*NO\.?|NO\.?\s*INVOICE|INV|NO\.?\s*SURAT|NO\.?\s*DOK)\s*\.?\s*[:\-]?\s*/i, "")
         .replace(/[^0-9A-Z\/_-]+$/i, "")
         .trim();
     }
@@ -770,10 +786,9 @@
         const m = normalizedText.match(pat);
         if (m) {
           const val = normalizeSlashCode(m[1] || m[0]);
-          if (val.length >= 6 && val.includes("/")) return val;
+          if (val.length >= 5) return val;
         }
       }
-
       return "";
     }
 
@@ -782,7 +797,7 @@
       let iso = "";
       let yr = "";
 
-      const idDate = all.match(/\b([1-9]|[12]\d|3[01])\s+(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\s+(201[6-9]|202[0-6])\b/i);
+      const idDate = all.match(/\b([1-9]|[12]\d|3[01])\s+(Januari|Februari|Maret|April|Mei|Juni|Juli|Agustus|September|Oktober|November|Desember)\s+(201[6-9]|202\d|2030)\b/i);
       if (idDate) {
         const dd = String(idDate[1]).padStart(2, "0");
         const mm = ID_MONTHS[idDate[2].toLowerCase()];
@@ -790,8 +805,22 @@
         iso = `${yr}-${mm}-${dd}`;
       }
 
+      const dmy = all.match(/\b(0[1-9]|[12]\d|3[01])[\/\-](0[1-9]|1[0-2])[\/\-](201[6-9]|202\d|2030)\b/);
+      if (dmy) {
+        iso = `${dmy[3]}-${dmy[2]}-${dmy[1]}`;
+        yr = dmy[3];
+      }
+
       if (!iso) {
-        const romanRef = all.match(/\/(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\/(201[6-9]|202[0-6])\b/i);
+        const ymd = all.match(/\b(201[6-9]|202\d|2030)[\/\-](0[1-9]|1[0-2])[\/\-](0[1-9]|[12]\d|3[01])\b/);
+        if (ymd) {
+          iso = `${ymd[1]}-${ymd[2]}-${ymd[3]}`;
+          yr = ymd[1];
+        }
+      }
+
+      if (!iso) {
+        const romanRef = all.match(/\/(I|II|III|IV|V|VI|VII|VIII|IX|X|XI|XII)\/(201[6-9]|202\d|2030)\b/i);
         if (romanRef) {
           const mm = ROMAN_MONTHS[romanRef[1].toUpperCase()];
           yr = romanRef[2];
@@ -799,22 +828,8 @@
         }
       }
 
-      const dmy = all.match(/\b(0[1-9]|[12]\d|3[01])[\/\-](0[1-9]|1[0-2])[\/\-](201[6-9]|202[0-6])\b/);
-      if (dmy) {
-        iso = `${dmy[3]}-${dmy[2]}-${dmy[1]}`;
-        yr = dmy[3];
-      }
-
-      if (!iso) {
-        const ymd = all.match(/\b(201[6-9]|202[0-6])[\/\-](0[1-9]|1[0-2])[\/\-](0[1-9]|[12]\d|3[01])\b/);
-        if (ymd) {
-          iso = `${ymd[1]}-${ymd[2]}-${ymd[3]}`;
-          yr = ymd[1];
-        }
-      }
-
       if (!yr) {
-        const ym = all.match(/\b(201[6-9]|202[0-6])\b/);
+        const ym = all.match(/\b(201[6-9]|202\d|2030)\b/);
         if (ym) yr = ym[1];
       }
 
@@ -823,11 +838,11 @@
 
     function parseCategory(text, refNo) {
       const s = `${text || ""} ${refNo || ""}`.toLowerCase();
-      if (s.includes("reminder") || s.includes("/rmd/") || s.includes("rmd")) return "Surat Reminder";
-      if (s.includes("faktur pajak") || s.includes("ppn")) return "Faktur Pajak";
+      if (s.includes("reminder") || s.includes("/rmd/") || /\brmd\b/.test(s)) return "Surat Reminder";
+      if (s.includes("faktur pajak") || /\bppn\b/.test(s)) return "Faktur Pajak";
       if (s.includes("outstanding")) return "Outstanding";
-      if (s.includes("invoice") || s.includes("/utl/") || s.includes("tagihan")) return "Invoice";
-      return "Surat Reminder";
+      if (s.includes("invoice") || /\binv\b/.test(s) || s.includes("/utl/") || s.includes("tagihan")) return "Invoice";
+      return "Lainnya";
     }
 
     async function handleFileSelected(e) {
@@ -870,40 +885,43 @@
       const { iso, yr } = parseDateAndYear(extractedText, file.name, detectedRef);
       const cat = parseCategory(extractedText, detectedRef);
 
-      if (detectedRef) {
-        document.getElementById("docNumber").value = detectedRef;
-      } else {
-        document.getElementById("docNumber").value = "";
-      }
-
+      document.getElementById("docNumber").value = detectedRef || "";
       if (yr) document.getElementById("docYear").value = yr;
       if (iso) document.getElementById("docDate").value = iso;
       document.getElementById("docCategory").value = cat;
 
       if (detectedRef) {
         document.getElementById("docNotes").value = `No. Ref: ${detectedRef} | File: ${file.name}`;
-        statusEl.textContent = `Berhasil terdeteksi dari isi file → No. Ref: ${detectedRef} | Tahun: ${yr || document.getElementById("docYear").value} | Kategori: ${cat}`;
+        statusEl.textContent = `Terdeteksi otomatis → No. Ref: ${detectedRef} | Tahun: ${yr || document.getElementById("docYear").value} | Kategori: ${cat}`;
       } else if (ocrErrorMsg) {
-        statusEl.textContent = `No. Ref tidak terdeteksi otomatis (${ocrErrorMsg}). Silakan ketik/tempel No. Ref secara manual.`;
+        statusEl.textContent = `No. Ref tidak terdeteksi otomatis (${ocrErrorMsg}). Silakan isi No. Ref secara manual.`;
       } else {
-        statusEl.textContent = `No. Ref tidak ditemukan pada teks/scan halaman awal. Silakan isi No. Ref secara manual (tidak diganti nama file).`;
+        statusEl.textContent = "No. Ref tidak ditemukan pada teks/scan halaman awal. Silakan isi No. Ref secara manual (tidak diganti nama file).";
       }
     }
 
-    function resetAutoStatus() {
+    function resetFormFields() {
+      document.getElementById("docUploadForm").reset();
+      document.getElementById("docYear").value = "2026";
+      document.getElementById("docDate").value = todayIso();
+      document.getElementById("docCategory").value = "Lainnya";
       document.getElementById("autoDetectStatus").textContent = "Menunggu file dipilih...";
     }
 
     async function saveFileRecord(e) {
       e.preventDefault();
       const file = document.getElementById("fileInput").files[0];
-      if (!file) return;
+      const docNumber = normalizeSlashCode(document.getElementById("docNumber").value);
+      if (!file || !docNumber) {
+        updateBar("Lengkapi file dan No. Ref / No. Dokumen terlebih dahulu.");
+        return;
+      }
 
       const rec = {
         id: "f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6),
-        docNumber: normalizeSlashCode(document.getElementById("docNumber").value),
+        docNumber,
         year: document.getElementById("docYear").value,
-        date: document.getElementById("docDate").value,
+        date: document.getElementById("docDate").value || todayIso(),
         category: document.getElementById("docCategory").value,
         notes: document.getElementById("docNotes").value.trim(),
         fileName: file.name,
@@ -915,9 +933,7 @@
 
       await putRecord(rec);
       records = await fetchAllRecords();
-      document.getElementById("docUploadForm").reset();
-      document.getElementById("docDate").value = new Date().toISOString().slice(0, 10);
-      document.getElementById("autoDetectStatus").textContent = `Tersimpan: ${rec.docNumber} (${rec.year})`;
+      resetFormFields();
       renderDocsTable();
       updateBar(`File "${rec.fileName}" (${rec.docNumber}) tersimpan ke tahun ${rec.year}.`);
     }
@@ -1044,7 +1060,12 @@
     }
 
     function renderPosting() {
-      document.getElementById("postingBody").innerHTML = records.map(r => `
+      const tbody = document.getElementById("postingBody");
+      if (!records.length) {
+        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:18px;">Belum ada dokumen untuk diposting.</td></tr>`;
+        return;
+      }
+      tbody.innerHTML = records.map(r => `
         <tr>
           <td>${esc(r.year)}</td>
           <td>${esc(r.docNumber)}</td>
@@ -1094,13 +1115,14 @@
     function triggerDownload(name, content, mime) {
       const blob = new Blob([content], { type: mime });
       const a = document.createElement("a");
-      a.href = URL.createObjectURL(blob);
+      const url = URL.createObjectURL(blob);
+      a.href = url;
       a.download = name;
       a.click();
-      URL.revokeObjectURL(a.href);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
     }
 
-    async function renderUtility() {
+    function renderUtility() {
       const totalBytes = records.reduce((s, r) => s + (r.fileSize || 0), 0);
       const mb = (totalBytes / (1024 * 1024)).toFixed(2);
       document.getElementById("utilitySummary").textContent =
@@ -1111,6 +1133,7 @@
       if (!confirm("Hapus seluruh file tersimpan?")) return;
       await clearStore();
       records = [];
+      closeViewerBox();
       renderDocsTable();
       renderUtility();
       updateBar("Semua file telah dihapus.");
@@ -1118,8 +1141,8 @@
 
     function saveConfig() {
       const cfg = {
-        label: document.getElementById("cfgLabel").value,
-        sheet: document.getElementById("cfgSheet").value
+        label: document.getElementById("cfgLabel").value.trim() || "Arsip Dokumen • Tahun 2016–2030",
+        sheet: document.getElementById("cfgSheet").value.trim()
       };
       localStorage.setItem(CFG_KEY, JSON.stringify(cfg));
       document.getElementById("sidebarMeta").textContent = cfg.label;
@@ -1143,11 +1166,12 @@
         window.open(url, "_blank", "noopener,noreferrer");
       } else {
         selectTab("setup");
-        alert("Isi URL Google Sheet pada menu 6. Setup terlebih dahulu.");
+        updateBar("Isi URL Google Sheet pada menu 6. Setup terlebih dahulu.");
       }
     }
 
     function exitSession() {
+      closeViewerBox();
       updateBar("Sesi ditutup. Seluruh file tetap aman tersimpan di browser.");
     }
 
@@ -1161,14 +1185,15 @@
     }
 
     function setThemeMode(mode, persist = true) {
-      document.body.removeAttribute("style");
-      document.body.setAttribute("data-theme", mode);
-      document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === mode));
-      if (persist) localStorage.setItem(THEME_KEY, JSON.stringify({ mode }));
+      document.body.style.background = "";
+      document.body.setAttribute("data-theme", mode || "default");
+      document.querySelectorAll(".theme-btn").forEach(b => b.classList.toggle("active", b.dataset.theme === (mode || "default")));
+      if (persist) localStorage.setItem(THEME_KEY, JSON.stringify({ mode: mode || "default" }));
     }
 
     function setCustomThemeColor(hex, persist = true) {
       document.body.setAttribute("data-theme", "default");
+      document.querySelectorAll(".theme-btn").forEach(b => b.classList.remove("active"));
       document.body.style.background = `linear-gradient(135deg, #091716, ${hex})`;
       if (persist) localStorage.setItem(THEME_KEY, JSON.stringify({ mode: "default", custom: hex }));
     }
@@ -1176,6 +1201,7 @@
     function loadTheme() {
       const t = JSON.parse(localStorage.getItem(THEME_KEY) || '{"mode":"default"}');
       if (t.custom) {
+        document.getElementById("customBgColor").value = t.custom;
         setCustomThemeColor(t.custom, false);
       } else {
         setThemeMode(t.mode || "default", false);
