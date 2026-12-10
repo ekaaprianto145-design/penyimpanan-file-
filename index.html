@@ -405,16 +405,14 @@
         <div class="nav-list">
           <button type="button" class="nav-item active" data-tab="jurnal" onclick="selectTab('jurnal')">1. Jurnal</button>
           <button type="button" class="nav-item" data-tab="tabrek" onclick="selectTab('tabrek')">2. Tabrek</button>
-          <button type="button" class="nav-item" data-tab="posting" onclick="selectTab('posting')">3. Posting</button>
-          <button type="button" class="nav-item" data-tab="report" onclick="selectTab('report')">4. Report</button>
-          <button type="button" class="nav-item" data-tab="utility" onclick="selectTab('utility')">5. Utility</button>
-          <button type="button" class="nav-item" data-tab="setup" onclick="selectTab('setup')">6. Setup</button>
+          <button type="button" class="nav-item" data-tab="backup" onclick="selectTab('backup')">3. Backup</button>
+          <button type="button" class="nav-item" data-tab="setup" onclick="selectTab('setup')">4. Setup</button>
         </div>
       </div>
 
       <div class="sidebar-actions">
         <button type="button" class="btn-gs" onclick="openSheetLink()">▤ Buka Google Sheet ↗</button>
-        <button type="button" class="btn-exit" onclick="exitSession()">7. Quit</button>
+        <button type="button" class="btn-exit" onclick="exitSession()">5. Quit</button>
       </div>
     </aside>
 
@@ -547,53 +545,34 @@
         </div>
       </section>
 
-      <!-- 3. POSTING -->
-      <section id="tab-posting" class="tab-view hidden">
+      <!-- 3. BACKUP -->
+      <section id="tab-backup" class="tab-view hidden">
         <div class="panel">
-          <div class="panel-title">3. Posting Dokumen</div>
-          <div class="panel-desc">Tandai dokumen yang sudah diperiksa atau diposting.</div>
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>Tahun</th>
-                  <th>No. Ref / No. Dokumen</th>
-                  <th>Nama File</th>
-                  <th>Status</th>
-                  <th>Aksi</th>
-                </tr>
-              </thead>
-              <tbody id="postingBody"></tbody>
-            </table>
+          <div class="panel-title">3. Backup &amp; Restore Arsip Dokumen</div>
+          <div class="panel-desc" id="backupSummary">Memeriksa data tersimpan...</div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:16px;">
+            <button type="button" class="btn btn-primary" onclick="exportFullBackup()">Unduh Backup Lengkap (.json + File)</button>
+            <button type="button" class="btn btn-ok" onclick="exportCsvBom()">Unduh Rekap CSV (Excel UTF-8 BOM)</button>
+            <button type="button" class="btn" onclick="exportJsonMetadata()">Unduh Metadata JSON</button>
+          </div>
+
+          <div class="grid-cols">
+            <div>
+              <label for="restoreFileInput">Pulihkan / Import File Backup (.json)</label>
+              <input type="file" id="restoreFileInput" accept=".json,application/json" onchange="restoreBackupFile(event)" />
+            </div>
+          </div>
+          <div class="muted">
+            Backup lengkap menyimpan seluruh metadata beserta isi file agar bisa dipulihkan kembali ke browser ini atau browser lain.
           </div>
         </div>
       </section>
 
-      <!-- 4. REPORT -->
-      <section id="tab-report" class="tab-view hidden">
-        <div class="panel">
-          <div class="panel-title">4. Report / Ekspor Daftar File</div>
-          <div class="panel-desc">Unduh daftar metadata arsip dalam format CSV (UTF-8 BOM untuk Excel) atau JSON.</div>
-          <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button type="button" class="btn btn-primary" onclick="exportCsvBom()">Export CSV (Excel UTF-8 BOM)</button>
-            <button type="button" class="btn" onclick="exportJsonBackup()">Export JSON</button>
-          </div>
-        </div>
-      </section>
-
-      <!-- 5. UTILITY -->
-      <section id="tab-utility" class="tab-view hidden">
-        <div class="panel">
-          <div class="panel-title">5. Utility Penyimpanan</div>
-          <div class="panel-desc" id="utilitySummary">Memeriksa kapasitas penyimpanan...</div>
-          <button type="button" class="btn btn-danger" onclick="wipeAllFiles()">Hapus Semua File Tersimpan</button>
-        </div>
-      </section>
-
-      <!-- 6. SETUP -->
+      <!-- 4. SETUP -->
       <section id="tab-setup" class="tab-view hidden">
         <div class="panel">
-          <div class="panel-title">6. Setup</div>
+          <div class="panel-title">4. Setup</div>
           <div class="panel-desc">Atur tautan Google Sheet dan label identitas pada menu.</div>
           <div class="grid-cols">
             <div>
@@ -682,15 +661,6 @@
       return new Promise((resolve, reject) => {
         const tx = db.transaction(STORE_NAME, "readwrite");
         const req = tx.objectStore(STORE_NAME).delete(id);
-        req.onsuccess = () => resolve();
-        req.onerror = (e) => reject(e.target.error);
-      });
-    }
-
-    function clearStore() {
-      return new Promise((resolve, reject) => {
-        const tx = db.transaction(STORE_NAME, "readwrite");
-        const req = tx.objectStore(STORE_NAME).clear();
         req.onsuccess = () => resolve();
         req.onerror = (e) => reject(e.target.error);
       });
@@ -927,8 +897,7 @@
         fileName: file.name,
         fileType: file.type || "application/octet-stream",
         fileSize: file.size,
-        blob: file,
-        posted: false
+        blob: file
       };
 
       await putRecord(rec);
@@ -1059,48 +1028,114 @@
       pickYearChip(yr);
     }
 
-    function renderPosting() {
-      const tbody = document.getElementById("postingBody");
-      if (!records.length) {
-        tbody.innerHTML = `<tr><td colspan="5" style="text-align:center; color:var(--muted); padding:18px;">Belum ada dokumen untuk diposting.</td></tr>`;
-        return;
-      }
-      tbody.innerHTML = records.map(r => `
-        <tr>
-          <td>${esc(r.year)}</td>
-          <td>${esc(r.docNumber)}</td>
-          <td>${esc(r.fileName)}</td>
-          <td><span class="badge">${r.posted ? "POSTED" : "DRAFT"}</span></td>
-          <td><button type="button" class="btn" onclick="toggleRecordPost('${r.id}')">${r.posted ? "Batal" : "Posting"}</button></td>
-        </tr>
-      `).join("");
+    function renderBackup() {
+      const totalBytes = records.reduce((s, r) => s + (r.fileSize || 0), 0);
+      const mb = (totalBytes / (1024 * 1024)).toFixed(2);
+      document.getElementById("backupSummary").textContent =
+        `Siap backup ${records.length} file (${mb} MB) beserta metadata arsip.`;
     }
 
-    async function toggleRecordPost(id) {
-      const rec = records.find(x => x.id === id);
-      if (!rec) return;
-      rec.posted = !rec.posted;
-      await putRecord(rec);
-      records = await fetchAllRecords();
-      renderPosting();
+    function blobToDataUrl(blob) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => resolve(reader.result);
+        reader.onerror = () => reject(reader.error);
+        reader.readAsDataURL(blob);
+      });
+    }
+
+    async function dataUrlToBlob(dataUrl, fallbackType) {
+      const res = await fetch(dataUrl);
+      const b = await res.blob();
+      return fallbackType ? b.slice(0, b.size, fallbackType) : b;
+    }
+
+    async function exportFullBackup() {
+      if (!records.length) {
+        updateBar("Belum ada file untuk di-backup.");
+        return;
+      }
+      updateBar("Menyiapkan paket backup lengkap...");
+      const items = [];
+      for (const r of records) {
+        const { blob, ...meta } = r;
+        const dataUrl = blob ? await blobToDataUrl(blob) : "";
+        items.push({ ...meta, dataUrl });
+      }
+      const payload = {
+        app: "PenyimpananFileMenuUtama_v1",
+        exportedAt: new Date().toISOString(),
+        totalFiles: items.length,
+        items
+      };
+      triggerDownload(
+        `backup_arsip_dokumen_${todayIso()}.json`,
+        JSON.stringify(payload, null, 2),
+        "application/json"
+      );
+      updateBar(`Backup lengkap (${items.length} file) berhasil diunduh.`);
+    }
+
+    async function restoreBackupFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const parsed = JSON.parse(text);
+        const list = Array.isArray(parsed) ? parsed : (Array.isArray(parsed.items) ? parsed.items : []);
+        if (!list.length) {
+          updateBar("File backup tidak berisi data dokumen yang valid.");
+          return;
+        }
+
+        let restoredCount = 0;
+        for (const item of list) {
+          if (!item.docNumber || !item.fileName) continue;
+          const blob = item.dataUrl
+            ? await dataUrlToBlob(item.dataUrl, item.fileType || "application/octet-stream")
+            : new Blob([], { type: item.fileType || "application/octet-stream" });
+
+          const rec = {
+            id: item.id || ("f_" + Date.now() + "_" + Math.random().toString(36).slice(2, 6)),
+            docNumber: normalizeSlashCode(item.docNumber),
+            year: String(item.year || "2026"),
+            date: item.date || todayIso(),
+            category: item.category || "Lainnya",
+            notes: item.notes || "",
+            fileName: item.fileName,
+            fileType: item.fileType || blob.type || "application/octet-stream",
+            fileSize: typeof item.fileSize === "number" ? item.fileSize : blob.size,
+            blob
+          };
+          await putRecord(rec);
+          restoredCount++;
+        }
+
+        records = await fetchAllRecords();
+        renderDocsTable();
+        renderBackup();
+        e.target.value = "";
+        updateBar(`Berhasil memulihkan ${restoredCount} file dari backup.`);
+      } catch (_) {
+        updateBar("Gagal membaca file backup JSON.");
+      }
     }
 
     function exportCsvBom() {
-      const headers = ["Tahun", "Tanggal", "No_Ref", "Kategori", "Nama_File", "Status", "Keterangan"];
+      const headers = ["Tahun", "Tanggal", "No_Ref", "Kategori", "Nama_File", "Keterangan"];
       const rows = records.map(r => [
         r.year,
         r.date,
         csvCell(r.docNumber),
         csvCell(r.category),
         csvCell(r.fileName),
-        r.posted ? "POSTED" : "DRAFT",
         csvCell(r.notes)
       ]);
       const csv = "\uFEFF" + [headers.join(","), ...rows.map(row => row.join(","))].join("\r\n");
       triggerDownload("arsip_dokumen_per_tahun.csv", csv, "text/csv;charset=utf-8;");
     }
 
-    function exportJsonBackup() {
+    function exportJsonMetadata() {
       const metaOnly = records.map(({ blob, ...rest }) => rest);
       triggerDownload("arsip_dokumen_metadata.json", JSON.stringify(metaOnly, null, 2), "application/json");
     }
@@ -1120,23 +1155,6 @@
       a.download = name;
       a.click();
       setTimeout(() => URL.revokeObjectURL(url), 1000);
-    }
-
-    function renderUtility() {
-      const totalBytes = records.reduce((s, r) => s + (r.fileSize || 0), 0);
-      const mb = (totalBytes / (1024 * 1024)).toFixed(2);
-      document.getElementById("utilitySummary").textContent =
-        `Total ${records.length} file tersimpan di IndexedDB (${mb} MB).`;
-    }
-
-    async function wipeAllFiles() {
-      if (!confirm("Hapus seluruh file tersimpan?")) return;
-      await clearStore();
-      records = [];
-      closeViewerBox();
-      renderDocsTable();
-      renderUtility();
-      updateBar("Semua file telah dihapus.");
     }
 
     function saveConfig() {
@@ -1166,7 +1184,7 @@
         window.open(url, "_blank", "noopener,noreferrer");
       } else {
         selectTab("setup");
-        updateBar("Isi URL Google Sheet pada menu 6. Setup terlebih dahulu.");
+        updateBar("Isi URL Google Sheet pada menu 4. Setup terlebih dahulu.");
       }
     }
 
@@ -1180,8 +1198,7 @@
       document.querySelectorAll(".tab-view").forEach(v => v.classList.add("hidden"));
       document.getElementById("tab-" + name).classList.remove("hidden");
       if (name === "tabrek") renderTabrek();
-      if (name === "posting") renderPosting();
-      if (name === "utility") renderUtility();
+      if (name === "backup") renderBackup();
     }
 
     function setThemeMode(mode, persist = true) {
